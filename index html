@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waqas Website</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0b1220;
+  color: white;
+  text-align: center;
+}
+
+header {
+  background: #172554;
+  padding: 25px;
+}
+
+h1 {
+  color: #38bdf8;
+}
+
+nav {
+  padding: 20px;
+}
+
+nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 100px 15px;
+  background: linear-gradient(135deg,#172554,#0b1220);
+}
+
+h2 {
+  font-size: 35px;
+}
+
+p {
+  color: #cbd5e1;
+  font-size: 18px;
+}
+
+button {
+  background: #0ea5e9;
+  color: white;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 8px;
+}
+
+section {
+  padding: 50px 15px;
+}
+
+.card {
+  background: #172554;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 400px;
+  border-radius: 12px;
+}
+
+footer {
+  background: #172554;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>WAQAS WEBSITE</h1>
+<p>Welcome to my world</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Hello, I'm Waqas!</h2>
+<p>Welcome to my beautiful website.</p>
+<button onclick="alert('Welcome Waqas!')">
+Explore Now
+</button>
+</div>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="card">
+<p>My name is Waqas. This is my first website.</p>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+<div class="card">
+<p>Thank you for visiting my website!</p>
+</div>
+</section>
+
+<footer>
+<p>Copyright 2026 Waqas Website</p>
+</footer>
+
+</body>
+</html>
