@@ -1,0 +1,9 @@
+
+{
+  "name": "Waqas Balouch",
+  "short_name": "Waqas",
+  "start_url": "/index.html/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808"
+}
