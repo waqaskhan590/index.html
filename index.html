@@ -209,6 +209,47 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
   const database = firebase.database();
+  const onlineList = document.getElementById("onlineList");
+
+auth.onAuthStateChanged(user => {
+  if (!user) {
+    onlineList.textContent = "Login to see online friends.";
+    return;
+  }
+
+  const connectedRef = database.ref(".info/connected");
+  const userRef = database.ref("users/" + user.uid);
+
+  connectedRef.on("value", snapshot => {
+    if (snapshot.val() === true) {
+      userRef.onDisconnect().update({
+        online: false,
+        lastSeen: firebase.database.ServerValue.TIMESTAMP
+      }).then(() => {
+        userRef.update({
+          displayName: user.displayName || "Friend",
+          online: true,
+          lastSeen: firebase.database.ServerValue.TIMESTAMP
+        });
+      });
+    }
+  });
+});
+
+database.ref("users").on("value", snapshot => {
+  onlineList.innerHTML = "";
+
+  snapshot.forEach(friend => {
+    const data = friend.val();
+    const item = document.createElement("p");
+
+    item.textContent =
+      (data.displayName || "Friend") +
+      (data.online ? " 🟢 Online" : " ⚫ Offline");
+
+    onlineList.appendChild(item);
+  });
+});
   
 const auth = firebase.auth();
 
