@@ -297,6 +297,27 @@ database.ref("users").on("value", snapshot => {
     item.style.gap = "12px";
     item.style.padding = "10px";
 
+item.style.cursor = "pointer";
+
+item.addEventListener("click", async () => {
+  const profileBox = document.getElementById("friendProfile");
+  const doc = await db.collection("profiles").doc(friend.key).get();
+
+  const profile = doc.exists ? doc.data() : {};
+
+  document.getElementById("friendDP").src =
+    profile.photoURL || data.photoURL || "https://placehold.co/120x120";
+
+  document.getElementById("friendName").textContent =
+    profile.name || data.displayName || "Friend";
+
+  document.getElementById("friendBio").textContent =
+    profile.bio || "No bio available";
+
+  profileBox.style.display = "block";
+  profileBox.scrollIntoView({ behavior: "smooth" });
+});
+      
     item.appendChild(img);
     item.appendChild(name);
     onlineList.appendChild(item);
