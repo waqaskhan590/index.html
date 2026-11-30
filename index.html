@@ -173,7 +173,12 @@ box-shadow:0 0 20px #d4af3780;">
 
 <script>
 const firebaseConfig = {
-  // Yahan apna diya hua poora firebaseConfig paste karo
+  apiKey: "AIzaSyDBdkhEsXXNSf5xGq8CB8rOdwXBNjDRaFk",
+  authDomain: "waqas-website.firebaseapp.com",
+  projectId: "waqas-website",
+  storageBucket: "waqas-website.firebasestorage.app",
+  messagingSenderId: "882162880960",
+  appId: "1:882162880960:web:ad7a91babdab5ec31b3825"
 };
 
 firebase.initializeApp(firebaseConfig);
@@ -194,7 +199,9 @@ db.collection("messages")
     snapshot.docs.reverse().forEach(doc => {
       const data = doc.data();
       const item = document.createElement("div");
-      item.style.cssText = "padding:10px;margin:8px 0;background:#222;border-radius:8px;";
+
+      item.style.cssText =
+        "padding:10px;margin:8px 0;background:#222;border-radius:8px;";
 
       const sender = document.createElement("b");
       sender.style.color = "#d4af37";
@@ -240,7 +247,8 @@ sendButton.addEventListener("click", async () => {
     sendButton.disabled = false;
   }
 });
-  </script>
+</script>
+    
     
 </body>
 </html>
