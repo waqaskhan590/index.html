@@ -206,12 +206,21 @@ db.collection("messages")
       const sender = document.createElement("b");
       sender.style.color = "#d4af37";
       sender.textContent = data.sender || "Friend";
-
       const message = document.createElement("p");
-      message.style.color = "white";
-      message.textContent = data.text || "";
+message.style.color = "white";
+message.textContent = data.text || "";
 
-      item.append(sender, message);
+const time = document.createElement("small");
+time.style.color = "#aaa";
+
+time.textContent = data.createdAt
+  ? data.createdAt.toDate().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    })
+  : "Sending...";
+
+item.append(sender, message, time);
       messages.appendChild(item);
     });
 
