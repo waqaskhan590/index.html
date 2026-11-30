@@ -781,76 +781,7 @@ function startPrivateChat() {
               : "Friend";
 
           const text = document.createElement("p");
-          text.textContent = message.text;
-          text.style.marginTop = "5px";
-
-          item.appendChild(sender);
-          item.appendChild(text);
-          privateMessagesBox.appendChild(item);
-        });
-
-        privateMessagesBox.scrollTop =
-          privateMessagesBox.scrollHeight;
-
-      }, error => {
-        privateStatus.textContent =
-          "Chat Error: " + error.message;
-      });
-  });
-
-  privateSendButton.addEventListener("click", async () => {
-    const user = privateCurrentUser;
-    const friendId = privateFriendSelect.value;
-    const message = privateTextBox.value.trim();
-
-    if (!user) {
-      privateStatus.textContent = "Please login first.";
-      return;
-    }
-
-    if (!friendId) {
-      privateStatus.textContent = "Select a friend first.";
-      return;
-    }
-
-    if (!message) {
-      privateStatus.textContent = "Write a message first.";
-      return;
-    }
-
-    if (message.length > 1000) {
-      privateStatus.textContent = "Message is too long.";
-      return;
-    }
-
-    privateSendButton.disabled = true;
-    privateStatus.textContent = "Sending...";
-
-    try {
-      await db.collection("privateMessages").add({
-        senderId: user.uid,
-        receiverId: friendId,
-        participants: [user.uid, friendId],
-        text: message,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-
-      privateTextBox.value = "";
-      privateStatus.textContent = "Message sent!";
-
-    } catch (error) {
-      privateStatus.textContent = "Send Error: " + error.message;
-    } finally {
-      privateSendButton.disabled = false;
-    }
-  });
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", startPrivateChat);
-} else {
-  startPrivateChat();
-      }
+          text.textContent = message.text
             
   
 </script>
