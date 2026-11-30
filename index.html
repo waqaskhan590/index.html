@@ -185,6 +185,21 @@ box-shadow:0 0 20px #d4af3780;">
   <div id="onlineList">Loading friends...</div>
   </section>
     
+<section id="friendProfile" style="display:none;padding:25px;background:#111;color:white;text-align:center;">
+  <img id="friendDP"
+    src="https://placehold.co/120x120"
+    style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
+
+  <h2 id="friendName" style="color:#d4af37;"></h2>
+
+  <p id="friendBio" style="color:white;"></p>
+
+  <button onclick="document.getElementById('friendProfile').style.display='none'">
+    CLOSE PROFILE
+  </button>
+</section>
+    
+    
 <section id="live-chat" style="padding:45px 15px;background:#111;border-top:1px solid #d4af37;">
   <h2 style="color:#d4af37;">WAQAS LIVE CHAT</h2>
   <p style="color:#aaa;margin:15px;">Chat with your friends</p>
