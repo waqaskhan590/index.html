@@ -263,15 +263,32 @@ database.ref("users").on("value", snapshot => {
 
   snapshot.forEach(friend => {
     const data = friend.val();
-    const item = document.createElement("p");
+    const item = document.createElement("div");
 
-    item.textContent =
+    const img = document.createElement("img");
+    img.src = data.photoURL || "https://placehold.co/60x60";
+    img.style.width = "55px";
+    img.style.height = "55px";
+    img.style.borderRadius = "50%";
+    img.style.objectFit = "cover";
+
+    const name = document.createElement("span");
+    name.textContent =
       (data.displayName || "Friend") +
       (data.online ? " 🟢 Online" : " ⚫ Offline");
 
+    item.style.display = "flex";
+    item.style.alignItems = "center";
+    item.style.gap = "12px";
+    item.style.padding = "10px";
+
+    item.appendChild(img);
+    item.appendChild(name);
     onlineList.appendChild(item);
   });
 });
+       
+
   
 
 
