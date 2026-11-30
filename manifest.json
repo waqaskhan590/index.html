@@ -2,8 +2,20 @@
 {
   "name": "Waqas Balouch",
   "short_name": "Waqas",
+  "description": "Official Waqas Balouch Website",
   "start_url": "/index.html/",
+  "scope": "/index.html/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#080808",
-  "theme_color": "#080808"
+  "theme_color": "#D4AF37",
+  "icons": [
+    {
+      "src": "/index.html/file_00000000660c8211b560009d72ebda39.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
+
