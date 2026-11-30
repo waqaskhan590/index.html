@@ -575,7 +575,7 @@ document.getElementById("saveProfile").addEventListener("click", async () => {
   }
 });
   
-// WAQAS PRIVATE CHAT
+// WAQAS PRIVATE CHAt
 
 let privateCurrentUser = null;
 let privateUnsubscribe = null;
@@ -654,94 +654,204 @@ privateFriendSelect.addEventListener("change", () => {
         const timeA = a.createdAt ? a.createdAt.toMillis() : 0;
         const timeB = b.createdAt ? b.createdAt.toMillis() : 0;
         return timeA - timeB;
+
+// WAQAS PRIVATE CHAT
+
+let privateCurrentUser = null;
+let privateUnsubscribe = null;
+let privateFriendsListener = null;
+
+function startPrivateChat() {
+  const privateFriendSelect = document.getElementById("chatFriend");
+  const privateMessagesBox = document.getElementById("privateMessages");
+  const privateTextBox = document.getElementById("privateText");
+  const privateSendButton = document.getElementById("sendPrivate");
+  const privateStatus = document.getElementById("privateStatus");
+
+  if (
+    !privateFriendSelect ||
+    !privateMessagesBox ||
+    !privateTextBox ||
+    !privateSendButton ||
+    !privateStatus
+  ) {
+    console.error("Private Chat HTML elements not found.");
+    return;
+  }
+
+  auth.onAuthStateChanged(user => {
+    privateCurrentUser = user;
+
+    if (privateFriendsListener) {
+      database.ref("users").off("value", privateFriendsListener);
+      privateFriendsListener = null;
+    }
+
+    if (!user) {
+      privateFriendSelect.innerHTML =
+        '<option value="">Login first</option>';
+      privateMessagesBox.textContent = "Please login first.";
+      return;
+    }
+
+    privateFriendsListener = snapshot => {
+      const oldValue = privateFriendSelect.value;
+
+      privateFriendSelect.innerHTML =
+        '<option value="">Select Friend</option>';
+
+      snapshot.forEach(friend => {
+        if (friend.key === user.uid) return;
+
+        const data = friend.val() || {};
+        const option = document.createElement("option");
+
+        option.value = friend.key;
+        option.textContent = data.displayName || "Friend";
+
+        privateFriendSelect.appendChild(option);
       });
 
-      privateMessagesBox.innerHTML = "";
+      privateFriendSelect.value = oldValue;
+    };
 
-      if (chats.length === 0) {
-        privateMessagesBox.textContent = "No messages yet.";
+    database.ref("users").on("value", privateFriendsListener);
+  });
+
+  privateFriendSelect.addEventListener("change", () => {
+    if (privateUnsubscribe) {
+      privateUnsubscribe();
+      privateUnsubscribe = null;
+    }
+
+    const friendId = privateFriendSelect.value;
+
+    privateStatus.textContent = "";
+
+    if (!friendId || !privateCurrentUser) {
+      privateMessagesBox.textContent = "Select a friend to chat.";
+      return;
+    }
+
+    privateMessagesBox.textContent = "Loading messages...";
+
+    privateUnsubscribe = db.collection("privateMessages")
+      .where("participants", "array-contains", privateCurrentUser.uid)
+      .onSnapshot(snapshot => {
+        const chats = [];
+
+        snapshot.forEach(doc => {
+          const data = doc.data();
+
+          if (
+            Array.isArray(data.participants) &&
+            data.participants.includes(friendId)
+          ) {
+            chats.push(data);
+          }
+        });
+
+        chats.sort((a, b) => {
+          const timeA = a.createdAt ? a.createdAt.toMillis() : 0;
+          const timeB = b.createdAt ? b.createdAt.toMillis() : 0;
+          return timeA - timeB;
+        });
+
+        privateMessagesBox.innerHTML = "";
+
+        if (chats.length === 0) {
+          privateMessagesBox.textContent = "No messages yet.";
+        }
+
+        chats.forEach(message => {
+          const item = document.createElement("div");
+
+          item.style.padding = "10px";
+          item.style.margin = "8px 0";
+          item.style.borderRadius = "10px";
+          item.style.background =
+            message.senderId === privateCurrentUser.uid
+              ? "#594719"
+              : "#252525";
+
+          const sender = document.createElement("b");
+          sender.textContent =
+            message.senderId === privateCurrentUser.uid
+              ? "You"
+              : "Friend";
+
+          const text = document.createElement("p");
+          text.textContent = message.text;
+          text.style.marginTop = "5px";
+
+          item.appendChild(sender);
+          item.appendChild(text);
+          privateMessagesBox.appendChild(item);
+        });
+
+        privateMessagesBox.scrollTop =
+          privateMessagesBox.scrollHeight;
+
+      }, error => {
+        privateStatus.textContent =
+          "Chat Error: " + error.message;
+      });
+  });
+
+  privateSendButton.addEventListener("click", async () => {
+    const user = privateCurrentUser;
+    const friendId = privateFriendSelect.value;
+    const message = privateTextBox.value.trim();
+
+    if (!user) {
+      privateStatus.textContent = "Please login first.";
+      return;
+    }
+
+    if (!friendId) {
+      privateStatus.textContent = "Select a friend first.";
+      return;
+    }
+
+    if (!message) {
+      privateStatus.textContent = "Write a message first.";
+      return;
+    }
+
+    if (message.length > 1000) {
+      privateStatus.textContent = "Message is too long.";
+      return;
+    }
+
+    privateSendButton.disabled = true;
+    privateStatus.textContent = "Sending...";
+
+    try {
+      await db.collection("privateMessages").add({
+        senderId: user.uid,
+        receiverId: friendId,
+        participants: [user.uid, friendId],
+        text: message,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      privateTextBox.value = "";
+      privateStatus.textContent = "Message sent!";
+
+    } catch (error) {
+      privateStatus.textContent = "Send Error: " + error.message;
+    } finally {
+      privateSendButton.disabled = false;
+    }
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startPrivateChat);
+} else {
+  startPrivateChat();
       }
-
-      chats.forEach(message => {
-        const item = document.createElement("div");
-
-        item.style.padding = "10px";
-        item.style.margin = "8px 0";
-        item.style.borderRadius = "10px";
-        item.style.background =
-          message.senderId === privateCurrentUser.uid
-            ? "#594719"
-            : "#252525";
-
-        const sender = document.createElement("b");
-        sender.textContent =
-          message.senderId === privateCurrentUser.uid
-            ? "You"
-            : "Friend";
-
-        const text = document.createElement("p");
-        text.textContent = message.text;
-        text.style.marginTop = "5px";
-
-        item.appendChild(sender);
-        item.appendChild(text);
-        privateMessagesBox.appendChild(item);
-      });
-
-      privateMessagesBox.scrollTop =
-        privateMessagesBox.scrollHeight;
-
-    }, error => {
-      privateStatus.textContent = "Error: " + error.message;
-    });
-});
-
-privateSendButton.addEventListener("click", async () => {
-  const user = privateCurrentUser;
-  const friendId = privateFriendSelect.value;
-  const message = privateTextBox.value.trim();
-
-  if (!user) {
-    privateStatus.textContent = "Please login first.";
-    return;
-  }
-
-  if (!friendId) {
-    privateStatus.textContent = "Select a friend first.";
-    return;
-  }
-
-  if (!message) {
-    privateStatus.textContent = "Write a message first.";
-    return;
-  }
-
-  if (message.length > 1000) {
-    privateStatus.textContent = "Message is too long.";
-    return;
-  }
-
-  privateSendButton.disabled = true;
-  privateStatus.textContent = "Sending...";
-
-  try {
-    await db.collection("privateMessages").add({
-      senderId: user.uid,
-      receiverId: friendId,
-      participants: [user.uid, friendId],
-      text: message,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    privateTextBox.value = "";
-    privateStatus.textContent = "Message sent!";
-
-  } catch (error) {
-    privateStatus.textContent = "Error: " + error.message;
-  }
-
-  privateSendButton.disabled = false;
-});
+            
   
 </script>
     
