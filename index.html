@@ -144,5 +144,103 @@ box-shadow:0 0 20px #d4af3780;">
   z-index: 9999;
 }
 </style>
+    
+<section id="live-chat" style="padding:45px 15px;background:#111;border-top:1px solid #d4af37;">
+  <h2 style="color:#d4af37;">WAQAS LIVE CHAT</h2>
+  <p style="color:#aaa;margin:15px;">Chat with your friends</p>
+
+  <input id="chatName" placeholder="Your name"
+    maxlength="30"
+    style="padding:13px;width:90%;max-width:400px;margin:10px;border-radius:8px;">
+
+  <div id="messages" style="max-width:500px;height:300px;overflow-y:auto;margin:15px auto;background:#080808;border:1px solid #d4af37;border-radius:12px;padding:12px;text-align:left;">
+    <p style="color:#aaa;">Loading messages...</p>
+  </div>
+
+  <input id="chatText" placeholder="Write a message..."
+    maxlength="1000"
+    style="padding:13px;width:65%;max-width:300px;border-radius:8px;">
+
+  <button id="sendMessage"
+    style="padding:13px;background:#d4af37;color:black;border:0;border-radius:8px;font-weight:bold;">
+    SEND
+  </button>
+  <p id="chatStatus" style="color:#aaa;margin:12px;"></p>
+</section>
+   
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  // Yahan apna diya hua poora firebaseConfig paste karo
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+const messages = document.getElementById("messages");
+const nameInput = document.getElementById("chatName");
+const textInput = document.getElementById("chatText");
+const sendButton = document.getElementById("sendMessage");
+const status = document.getElementById("chatStatus");
+
+db.collection("messages")
+  .orderBy("createdAt", "desc")
+  .limit(50)
+  .onSnapshot(snapshot => {
+    messages.replaceChildren();
+
+    snapshot.docs.reverse().forEach(doc => {
+      const data = doc.data();
+      const item = document.createElement("div");
+      item.style.cssText = "padding:10px;margin:8px 0;background:#222;border-radius:8px;";
+
+      const sender = document.createElement("b");
+      sender.style.color = "#d4af37";
+      sender.textContent = data.sender || "Friend";
+
+      const message = document.createElement("p");
+      message.style.color = "white";
+      message.textContent = data.text || "";
+
+      item.append(sender, message);
+      messages.appendChild(item);
+    });
+
+    messages.scrollTop = messages.scrollHeight;
+    status.textContent = "";
+  }, error => {
+    status.textContent = "Chat error: " + error.message;
+  });
+
+sendButton.addEventListener("click", async () => {
+  const sender = nameInput.value.trim();
+  const text = textInput.value.trim();
+
+  if (!sender || !text) {
+    status.textContent = "Enter your name and message.";
+    return;
+  }
+
+  sendButton.disabled = true;
+
+  try {
+    await db.collection("messages").add({
+      sender: sender,
+      text: text,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    textInput.value = "";
+    status.textContent = "Message sent!";
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  } finally {
+    sendButton.disabled = false;
+  }
+});
+  </script>
+    
 </body>
 </html>
