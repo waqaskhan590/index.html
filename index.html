@@ -203,6 +203,53 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+  
+const auth = firebase.auth();
+
+const accountStatus = document.getElementById("accountStatus");
+
+document.getElementById("signupBtn").onclick = async () => {
+  const name = document.getElementById("userName").value.trim();
+  const email = document.getElementById("userEmail").value.trim();
+  const password = document.getElementById("userPassword").value;
+
+  if (!name || !email || password.length < 6) {
+    accountStatus.textContent = "Enter name, email and 6+ character password.";
+    return;
+  }
+
+  try {
+    const result = await auth.createUserWithEmailAndPassword(email, password);
+    await result.user.updateProfile({ displayName: name });
+    accountStatus.textContent = "Account created successfully!";
+  } catch (error) {
+    accountStatus.textContent = error.message;
+  }
+};
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("userEmail").value.trim();
+  const password = document.getElementById("userPassword").value;
+
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+    accountStatus.textContent = "Login successful!";
+  } catch (error) {
+    accountStatus.textContent = error.message;
+  }
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await auth.signOut();
+  accountStatus.textContent = "Logged out!";
+};
+
+auth.onAuthStateChanged(user => {
+  if (user) {
+    accountStatus.textContent = "Welcome " + user.displayName;
+  }
+});
+  
 const db = firebase.firestore();
 
 const messages = document.getElementById("messages");
