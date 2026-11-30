@@ -629,31 +629,7 @@ privateFriendSelect.addEventListener("change", () => {
   if (!friendId || !privateCurrentUser) {
     privateMessagesBox.textContent = "Select a friend to chat.";
     return;
-  }
 
-  privateMessagesBox.textContent = "Loading messages...";
-
-  privateUnsubscribe = db.collection("privateMessages")
-    .where("participants", "array-contains", privateCurrentUser.uid)
-    .onSnapshot(snapshot => {
-
-      const chats = [];
-
-      snapshot.forEach(doc => {
-        const data = doc.data();
-
-        if (
-          data.participants &&
-          data.participants.includes(friendId)
-        ) {
-          chats.push(data);
-        }
-      });
-
-      chats.sort((a, b) => {
-        const timeA = a.createdAt ? a.createdAt.toMillis() : 0;
-        const timeB = b.createdAt ? b.createdAt.toMillis() : 0;
-        return timeA - timeB;
 
 // WAQAS PRIVATE CHAT
 
@@ -712,80 +688,4 @@ function startPrivateChat() {
         privateFriendSelect.appendChild(option);
       });
 
-      privateFriendSelect.value = oldValue;
-    };
-
-    database.ref("users").on("value", privateFriendsListener);
-  });
-
-  privateFriendSelect.addEventListener("change", () => {
-    if (privateUnsubscribe) {
-      privateUnsubscribe();
-      privateUnsubscribe = null;
-    }
-
-    const friendId = privateFriendSelect.value;
-
-    privateStatus.textContent = "";
-
-    if (!friendId || !privateCurrentUser) {
-      privateMessagesBox.textContent = "Select a friend to chat.";
-      return;
-    }
-
-    privateMessagesBox.textContent = "Loading messages...";
-
-    privateUnsubscribe = db.collection("privateMessages")
-      .where("participants", "array-contains", privateCurrentUser.uid)
-      .onSnapshot(snapshot => {
-        const chats = [];
-
-        snapshot.forEach(doc => {
-          const data = doc.data();
-
-          if (
-            Array.isArray(data.participants) &&
-            data.participants.includes(friendId)
-          ) {
-            chats.push(data);
-          }
-        });
-
-        chats.sort((a, b) => {
-          const timeA = a.createdAt ? a.createdAt.toMillis() : 0;
-          const timeB = b.createdAt ? b.createdAt.toMillis() : 0;
-          return timeA - timeB;
-        });
-
-        privateMessagesBox.innerHTML = "";
-
-        if (chats.length === 0) {
-          privateMessagesBox.textContent = "No messages yet.";
-        }
-
-        chats.forEach(message => {
-          const item = document.createElement("div");
-
-          item.style.padding = "10px";
-          item.style.margin = "8px 0";
-          item.style.borderRadius = "10px";
-          item.style.background =
-            message.senderId === privateCurrentUser.uid
-              ? "#594719"
-              : "#252525";
-
-          const sender = document.createElement("b");
-          sender.textContent =
-            message.senderId === privateCurrentUser.uid
-              ? "You"
-              : "Friend";
-
-          const text = document.createElement("p");
-          text.textContent = message.text
-            
-  
-</script>
-    
-    
-</body>
-</html>
+      privateFriendSelect.
