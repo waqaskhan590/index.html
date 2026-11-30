@@ -372,6 +372,95 @@ sendButton.addEventListener("click", async () => {
   } finally {
     sendButton.disabled = false;
   }
+})
+  // ===== WAQAS PROFILE SYSTEM =====
+
+const profileName = document.getElementById("profileName");
+const profileBio = document.getElementById("profileBio");
+const profilePhoto = document.getElementById("profilePhoto");
+const profilePreview = document.getElementById("profilePreview");
+const profileEmail = document.getElementById("profileEmail");
+const profileStatus = document.getElementById("profileStatus");
+
+profilePhoto.addEventListener("input", () => {
+  const url = profilePhoto.value.trim();
+  if (url.startsWith("https://")) {
+    profilePreview.src = url;
+  }
+});
+
+auth.onAuthStateChanged(async (user) => {
+  if (!user) {
+    profileStatus.textContent = "Please login first.";
+    profileEmail.textContent = "";
+    return;
+  }
+
+  profileEmail.textContent = "Email: " + user.email;
+  profileStatus.textContent = "Loading profile...";
+
+  try {
+    const doc = await db.collection("profiles").doc(user.uid).get();
+
+    if (doc.exists) {
+      const data = doc.data();
+      profileName.value = data.name || "";
+      profileBio.value = data.bio || "";
+      profilePhoto.value = data.photoURL || "";
+
+      if (data.photoURL) {
+        profilePreview.src = data.photoURL;
+      }
+    }
+
+    profileStatus.textContent = "Profile ready!";
+  } catch (error) {
+    profileStatus.textContent = "Error: " + error.message;
+  }
+});
+
+document.getElementById("saveProfile").addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  if (!user) {
+    profileStatus.textContent = "Please login first.";
+    return;
+  }
+
+  const name = profileName.value.trim();
+  const bio = profileBio.value.trim();
+  const photoURL = profilePhoto.value.trim();
+
+  if (!name) {
+    profileStatus.textContent = "Please enter your name.";
+    return;
+  }
+
+  if (photoURL && !photoURL.startsWith("https://")) {
+    profileStatus.textContent = "Please enter a valid HTTPS image link.";
+    return;
+  }
+
+  const btn = document.getElementById("saveProfile");
+  btn.disabled = true;
+  profileStatus.textContent = "Saving profile...";
+
+  try {
+    await db.collection("profiles").doc(user.uid).set({
+      name: name,
+      bio: bio,
+      photoURL: photoURL,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    await user.updateProfile({ displayName: name });
+
+    profileStatus.textContent = "Profile saved successfully!";
+  } catch (error) {
+    profileStatus.textContent = "Save Error: " + error.message;
+  } finally {
+    btn.disabled = false;
+  }
 });
 </script>
     
