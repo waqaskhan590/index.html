@@ -243,11 +243,16 @@ auth.onAuthStateChanged(user => {
         online: false,
         lastSeen: firebase.database.ServerValue.TIMESTAMP
       }).then(() => {
-        userRef.update({
-          displayName: user.displayName || "Friend",
-          online: true,
-          lastSeen: firebase.database.ServerValue.TIMESTAMP
-        });
+        db.collection("profiles").doc(user.uid).get().then(profileDoc => {
+  const profile = profileDoc.exists ? profileDoc.data() : {};
+
+  userRef.update({
+    displayName: profile.name || user.displayName || "Friend",
+    photoURL: profile.photoURL || "",
+    online: true,
+    lastSeen: firebase.database.ServerValue.TIMESTAMP
+  });
+});
       });
     }
   });
