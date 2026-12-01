@@ -40,3 +40,135 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:
 <main class="card content">
 <div id="publicPage"><h3>🌐 Public Chat</h3><p class="sectionnote">Messages shared here can be seen by signed-in members.</p><div class="chatbox" id="publicMessages" aria-live="polite"></div><form class="sendrow" id="publicForm"><input id="publicText" maxlength="500" placeholder="Write a message..." required><button>Send</button></form><div class="msg" id="publicMsg"></div></div>
 <div id="profilePage" class="hidden"><h3>👤 My Profile</h3><div class="field"><label>Your display name</label><input id="profileName" maxlength="40" placeholder="Your name"></div><button id="saveProfile">Save profile</button><div class="msg" id="profileMsg"></div><p class="sectionnote">Your email: <span id="profileEmail"></span></p><hr style="border-color:var(--line);margin:20px 0"><p class="sectionnote">Your Friend Code</p><div class="friendcode" id="myFriendCode">--------</div> <button class="secondary smallbtn" id="copyMyCode">Copy code</button></div>
+  <div id="privatePage" class="hidden">
+<h3>🔒 Private Chat</h3>
+<p class="sectionnote">Share your Friend Code only with people you want to connect with. Accept a request before private messaging.</p>
+<div class="field"><label>Your Friend Code</label><div class="rowline"><span class="friendcode" id="privateMyCode">--------</span><button class="secondary smallbtn" id="copyPrivateCode">Copy</button></div></div>
+<div class="field"><label>Add friend using their code</label><div class="rowline"><input id="friendCodeInput" maxlength="8" placeholder="Enter 8-character code"><button id="sendRequestBtn">Send request</button></div><div class="msg" id="requestMsg"></div></div>
+<div class="field"><label>Friend requests</label><div class="list" id="incomingList"><span class="hint">No pending requests.</span></div></div>
+<div class="field"><label>Your friends</label><div class="private-layout"><div class="friend-list" id="friendsList"><span class="hint">No friends yet. Add someone using their code.</span></div><div><div id="privateChatEmpty" class="sectionnote">Choose an accepted friend to open your private chat.</div><div id="privateChatArea" class="hidden"><h3 id="chatFriendName">Private chat</h3><div class="chatbox" id="privateMessages" aria-live="polite"></div><form class="sendrow" id="privateForm"><input id="privateText" maxlength="500" placeholder="Write a private message..." required><button>Send</button></form><div class="msg" id="privateChatMsg"></div></div></div></div></div>
+</div>
+</main></div></section>
+<div class="footer">WAQAS BALOUCH • Built for mobile</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyDBdkhEsXXNSf5xGq8CB8rOdwXBNjDRaFk",
+ authDomain:"waqas-website.firebaseapp.com",
+ databaseURL:"https://waqas-website-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"waqas-website",
+ storageBucket:"waqas-website.firebasestorage.app",
+ messagingSenderId:"882162880960",
+ appId:"1:882162880960:web:ad7a91babdab5ec31b3825"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.database();
+const $=id=>document.getElementById(id);
+let mode="login",currentUser=null,publicListener=null,privateListener=null,selectedFriend=null,friendRecords={};
+function message(id,text,error=false){$(id).textContent=text;$(id).classList.toggle("error",!!error)}
+function safeText(v){return String(v||"").slice(0,500)}
+function friendlyError(e){
+ const code=e&&e.code||"";
+ const map={
+ "auth/email-already-in-use":"This email already has an account. Please use Login.",
+ "auth/invalid-credential":"Email or password is incorrect. Try Forgot Password if needed.",
+ "auth/invalid-email":"Please enter a valid email address.",
+ "auth/weak-password":"Choose a password with at least 6 characters.",
+ "auth/user-not-found":"No account found with this email. Please Sign Up.",
+ "auth/wrong-password":"Password is incorrect. Try Forgot Password.",
+ "auth/too-many-requests":"Too many attempts. Please wait and try again.",
+ "auth/network-request-failed":"Internet connection problem. Check your connection.",
+ "PERMISSION_DENIED":"Database permission denied. Check Firebase Rules."
+ };
+ return map[code]||e.message||"Something went wrong. Please try again.";
+}
+function setMode(next){
+ mode=next;
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("signupTab").classList.toggle("active",mode==="signup");
+ $("loginTab").classList.toggle("secondary",mode!=="login");
+ $("signupTab").classList.toggle("secondary",mode!=="signup");
+ $("nameField").classList.toggle("hidden",mode!=="signup");
+ $("name").required=mode==="signup";
+ $("submitAuth").textContent=mode==="login"?"LOGIN":"CREATE ACCOUNT";
+ message("authMsg","");
+}
+$("loginTab").onclick=()=>setMode("login");
+$("signupTab").onclick=()=>setMode("signup");
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ message("authMsg","Please wait...");
+ $("submitAuth").disabled=true;
+ const email=$("email").value.trim(),pass=$("password").value;
+ try{
+  if(mode==="signup"){
+   const cred=await auth.createUserWithEmailAndPassword(email,pass);
+   const name=$("name").value.trim()||"Member";
+   await cred.user.updateProfile({displayName:name});
+   await db.ref("users/"+cred.user.uid).set({name,email,createdAt:firebase.database.ServerValue.TIMESTAMP});
+   await db.ref("publicProfiles/"+cred.user.uid).set({name});
+   message("authMsg","Account created successfully.");
+  }else{
+   await auth.signInWithEmailAndPassword(email,pass);
+  }
+ }catch(e){message("authMsg",friendlyError(e),true)}
+ $("submitAuth").disabled=false;
+});
+$("resetBtn").onclick=async()=>{
+ const email=$("email").value.trim();
+ if(!email){message("authMsg","Enter your email first.",true);return}
+ try{await auth.sendPasswordResetEmail(email);message("authMsg","Password reset email sent. Check your inbox.")}
+ catch(e){message("authMsg",friendlyError(e),true)}
+};
+function showPage(page){
+ ["public","profile","private"].forEach(p=>{
+  $(p+"Page").classList.toggle("hidden",p!==page);
+  document.querySelector('[data-page="'+p+'"]').classList.toggle("active",p===page);
+ });
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$("logoutBtn").onclick=()=>auth.signOut();
+function renderMessages(snapshot,containerId){
+ const box=$(containerId);box.innerHTML="";
+ snapshot.forEach(child=>{
+  const m=child.val()||{};
+  const div=document.createElement("div");
+  div.className="bubble"+(m.uid===currentUser.uid||m.senderId===currentUser.uid?" mine":"");
+  const small=document.createElement("small");
+  small.textContent=safeText(m.name||m.senderName||"Member");
+  const body=document.createElement("div");
+  body.textContent=safeText(m.text);
+  div.append(small,body);box.append(div);
+ });
+ box.scrollTop=box.scrollHeight;
+}
+function startPublicChat(){
+ if(publicListener)db.ref("publicMessages").off("value",publicListener);
+ publicListener=s=>renderMessages(s,"publicMessages");
+ db.ref("publicMessages").limitToLast(100).on("value",publicListener,e=>message("publicMsg",friendlyError(e),true));
+}
+$("publicForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const text=$("publicText").value.trim();
+ if(!text)return;
+ try{
+  await db.ref("publicMessages").push({uid:currentUser.uid,name:currentUser.displayName||"Member",text,createdAt:firebase.database.ServerValue.TIMESTAMP});
+  $("publicText").value="";
+  message("publicMsg","");
+ }catch(e){message("publicMsg",friendlyError(e),true)}
+});
+$("saveProfile").onclick=async()=>{
+ const name=$("profileName").value.trim().slice(0,40);
+ if(!name){message("profileMsg","Enter your name.",true);return}
+ try{
+  await currentUser.updateProfile({displayName:name});
+  await db.ref("users/"+currentUser.uid+"/name").set(name);
+  await db.ref("publicProfiles/"+currentUser.uid).set({name});
+  $("displayName").textContent=name;
+  $("avatar").textContent=name.charAt(0).toUpperCase();
+  message("profileMsg","Profile saved.");
+ }catch(e){message("profileMsg",friendlyError(e),true)}
+};
