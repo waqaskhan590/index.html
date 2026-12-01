@@ -1,457 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>Waqas Balouch</title>
-  <link rel="icon" type="image/png" href="./file_00000000660c8211b560009d72ebda39.png">
-  <link rel="apple-touch-icon" href="./file_00000000660c8211b560009d72ebda39.png">
-
-  <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:Arial,sans-serif; background:#080808; color:white; text-align:center; }
-    header { padding:25px; background:#111; border-bottom:1px solid #c9a227; }
-    header h1 { color:#d4af37; letter-spacing:3px; }
-    nav { padding:20px; display:flex; justify-content:center; flex-wrap:wrap; gap:18px; }
-    nav a { color:white; text-decoration:none; font-size:14px; }
-    .hero {
-      padding:100px 20px;
-      background:linear-gradient(#0008,#000b),url("https://raw.githubusercontent.com/waqaskhan590/index.html/main/file_000000006da8821196b3b0417dfec5c4.png");
-      background-size:cover; background-position:center;
-    }
-    .hero h2 { font-size:38px; color:#d4af37; margin-bottom:20px; }
-    .hero p { color:#ccc; line-height:1.8; }
-    .btn { display:inline-block; margin-top:30px; padding:14px 30px; background:#d4af37; color:black; text-decoration:none; border-radius:30px; font-weight:bold; }
-    section { padding:45px 20px; }
-    section h2 { color:#d4af37; margin-bottom:20px; }
-    input, select, textarea {
-      padding:12px; margin:8px; width:90%; max-width:400px;
-      border:1px solid #8f7524; border-radius:8px; background:#222; color:white;
-    }
-    button {
-      padding:12px 18px; margin:8px; background:#d4af37; color:#080808;
-      border:0; border-radius:8px; font-weight:bold; cursor:pointer;
-    }
-    button:disabled { opacity:.6; cursor:not-allowed; }
-    footer { padding:25px; background:#111; color:#aaa; }
-    .whatsapp-btn {
-      position:fixed; bottom:20px; right:20px; background:#25D366; color:white;
-      padding:14px 22px; border-radius:30px; text-decoration:none; font-weight:bold; z-index:9999;
-    }
-    #onlineList { max-width:500px; margin:auto; text-align:left; }
-    #privateMessages { height:300px; overflow-y:auto; background:#080808aa; padding:15px; margin:15px 0; border-radius:12px; text-align:left; }
-    .chat-panel { max-width:550px; margin:auto; background:#111c; padding:18px; border:1px solid #d4af37; border-radius:18px; }
-    @media(max-width:480px) { .hero h2 { font-size:30px; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<title>WAQAS BALOUCH</title>
+<style>
+:root{--bg:#070b16;--panel:#101a2d;--panel2:#0c1424;--blue:#39a7ff;--cyan:#65e4ff;--text:#eef6ff;--muted:#91a4bd;--line:#203451;--danger:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#102e54 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#102a45 0,transparent 32%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 16px;color:#04101d;background:linear-gradient(110deg,var(--blue),var(--cyan));font-weight:750;box-shadow:0 8px 24px #1e9bff24}button.secondary{background:#172840;color:var(--text);border:1px solid var(--line);box-shadow:none}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{width:min(1040px,100%);margin:auto;padding:24px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#39a7ff,#7af0ff);display:grid;place-items:center;color:#06101e;font-weight:950;font-size:19px;box-shadow:0 0 28px #39a7ff55}.brand h1{font-size:18px;letter-spacing:1.8px;margin:0}.brand small{color:var(--muted);letter-spacing:2px}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:var(--muted);font-size:12px}
+.hero{text-align:center;margin:30px auto 28px;max-width:660px}.hero h2{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-1.8px}.glow{color:var(--cyan);text-shadow:0 0 24px #39a7ff65}.hero p{color:var(--muted);line-height:1.6;margin:0}
+.card{background:linear-gradient(145deg,#122039eF,#0c1424f5);border:1px solid #294362;border-radius:22px;padding:22px;box-shadow:0 18px 55px #0005;backdrop-filter:blur(14px)}
+.auth{width:min(460px,100%);margin:0 auto}.tabs{display:flex;gap:8px;background:#081221;padding:5px;border-radius:14px;margin-bottom:18px}.tabs button{flex:1}.tabs button.active{background:linear-gradient(110deg,var(--blue),var(--cyan));color:#04101d}.tabs button:not(.active){background:transparent;color:var(--muted);box-shadow:none}
+.field{margin:13px 0}.field label{display:block;color:#c4d5e9;font-size:13px;margin:0 0 7px}.field input,.field textarea{width:100%;border:1px solid #29415f;background:#081323;color:var(--text);border-radius:12px;padding:13px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #39a7ff1a}.wide{width:100%;margin-top:8px}.hint{color:var(--muted);font-size:12px;line-height:1.5}.msg{margin-top:12px;min-height:20px;color:var(--cyan);font-size:13px;overflow-wrap:anywhere}.msg.error{color:var(--danger)}
+.hidden{display:none!important}.dashboard{display:grid;grid-template-columns:250px 1fr;gap:16px}.side h3,.content h3{margin:0 0 14px}.profile{display:flex;align-items:center;gap:12px;margin-bottom:18px}.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#248cff,#75edff);display:grid;place-items:center;color:#06101d;font-weight:900;font-size:19px}.profile small{display:block;color:var(--muted);overflow-wrap:anywhere;max-width:165px}.nav{display:grid;gap:8px}.nav button{text-align:left;background:#0a1526;color:#dcecff;border:1px solid var(--line);box-shadow:none}.nav button.active{border-color:var(--blue);background:#102746}
+.chatbox{height:340px;overflow:auto;background:#07111f;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}.bubble{padding:10px 12px;background:#142944;border:1px solid #294563;border-radius:13px;margin:8px 0;max-width:90%;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:#12375a;border-color:#23639a}.bubble small{display:block;color:#93b4d5;font-size:11px;margin-bottom:4px}.sendrow{display:flex;gap:8px}.sendrow input{flex:1;min-width:0}.sendrow button{white-space:nowrap}
+.sectionnote{color:var(--muted);font-size:13px;line-height:1.5}.footer{text-align:center;color:#61758e;font-size:12px;margin-top:28px}
+@media(max-width:720px){.dashboard{grid-template-columns:1fr}.side{padding:16px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:16px}.top{margin-bottom:18px}.hero{margin:24px auto}.card{padding:18px}}
+</style>
 </head>
 <body>
-  <header id="home">
-    <h1>WAQAS BALOUCH</h1>
-    <p>Welcome To My Website</p>
-  </header>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="#account">Account</a>
-    <a href="#live-chat">Live Chat</a>
-  </nav>
-
-  <div class="hero">
-    <h2>Welcome!</h2>
-    <p>Welcome to the official website of Waqas Balouch.</p>
-    <a class="btn" href="#about">Explore More</a>
-  </div>
-
-  <section id="about">
-    <h2>About Me</h2>
-    <p>My name is Waqas Balouch.<br>Welcome to my personal website.</p>
-  </section>
-
-  <section id="contact">
-    <h2>Contact Me</h2>
-    <p>Thanks for visiting my website!</p>
-  </section>
-
-  <section id="tiktok" style="background:linear-gradient(135deg,#111,#252525);border-top:1px solid #d4af37;border-bottom:1px solid #d4af37;">
-    <h2 style="font-size:32px;">WAQAS ON TIKTOK</h2>
-    <p style="color:white;margin:20px 0;">Follow my journey and enjoy my latest videos.</p>
-    <a class="btn" href="https://www.tiktok.com/@mr..waqas39" target="_blank" rel="noopener">♫ FOLLOW @mr..waqas39</a>
-  </section>
-
-  <section id="account" style="background:#111;">
-    <h2>WAQAS ACCOUNT</h2>
-
-    <div id="my-profile" style="padding:25px 10px;background:#080808;border-radius:14px;">
-      <h2>MY PROFILE</h2>
-      <img id="profilePreview" src="https://placehold.co/120x120" alt="Profile picture" style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
-      <p id="profileEmail" style="color:#aaa;margin:15px;"></p>
-      <input id="profileName" placeholder="Your Profile Name" maxlength="40">
-      <input id="profileBio" placeholder="Write your Bio" maxlength="160">
-      <input id="profilePhoto" type="url" placeholder="Profile Picture Image URL">
-      <br>
-      <button id="saveProfile" type="button">SAVE PROFILE</button>
-      <p id="profileStatus" style="color:#d4af37;"></p>
-    </div>
-
-    <input id="userName" placeholder="Your Name" autocomplete="name">
-    <input id="userEmail" type="email" placeholder="Email" autocomplete="email">
-    <input id="userPassword" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
-    <br>
-    <button id="signupBtn" type="button">SIGN UP</button>
-    <button id="loginBtn" type="button">LOGIN</button>
-    <button id="logoutBtn" type="button">LOGOUT</button>
-    <p id="accountStatus" style="color:#d4af37;margin:15px;"></p>
-  </section>
-
-  <section id="online-friends" style="background:#111;color:white;">
-    <h2>🟢 ONLINE FRIENDS</h2>
-    <div id="onlineList">Login to see friends.</div>
-  </section>
-
-  <section id="friendProfile" style="display:none;background:#111;color:white;">
-    <img id="friendDP" src="https://placehold.co/120x120" alt="Friend profile picture" style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
-    <h2 id="friendName"></h2>
-    <p id="friendBio"></p>
-    <button id="closeFriendProfile" type="button">CLOSE PROFILE</button>
-  </section>
-
-  <section id="private-chat" style="background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.80)),url('https://raw.githubusercontent.com/waqaskhan590/index.html/main/IMG-20261125-WA1271.jpg') center/cover fixed;">
-    <div class="chat-panel">
-      <h2>WAQAS PRIVATE CHAT</h2>
-      <p style="color:#ddd;">Welcome to my private space</p>
-      <select id="chatFriend">
-        <option value="">Select Friend</option>
-      </select>
-      <div id="privateMessages">Login and select a friend to start chatting.</div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <input id="privateText" placeholder="Write your message..." style="flex:1;min-width:0;width:auto;margin:0;">
-        <button id="sendPrivate" type="button">SEND ➤</button>
-      </div>
-      <p id="privateStatus" style="color:#d4af37;margin-top:12px;"></p>
-    </div>
-  </section>
-
-  <section id="live-chat" style="background:#111;border-top:1px solid #d4af37;">
-    <h2>WAQAS LIVE CHAT</h2>
-    <p style="color:#aaa;margin:15px;">Chat with your friends</p>
-    <input id="chatName" placeholder="Your name" maxlength="30">
-    <div id="messages" style="max-width:500px;height:300px;overflow-y:auto;margin:15px auto;background:#080808;border:1px solid #d4af37;border-radius:12px;padding:12px;text-align:left;">
-      <p style="color:#aaa;">Loading messages...</p>
-    </div>
-    <input id="chatText" placeholder="Write a message..." maxlength="1000" style="width:65%;max-width:300px;">
-    <button id="sendMessage" type="button">SEND</button>
-    <p id="chatStatus" style="color:#aaa;margin:12px;"></p>
-  </section>
-
-  <footer>© 2026 Waqas Balouch. All Rights Reserved.</footer>
-  <a href="https://wa.me/923160382467?text=Assalam-o-Alaikum" class="whatsapp-btn" target="_blank" rel="noopener">WhatsApp Chat</a>
-
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyDBdkhEsXXNSf5xGq8CB8rOdwXBNjDRaFk",
-      authDomain: "waqas-website.firebaseapp.com",
-      projectId: "waqas-website",
-      databaseURL: "https://waqas-website-default-rtdb.asia-southeast1.firebasedatabase.app",
-      storageBucket: "waqas-website.firebasestorage.app",
-      messagingSenderId: "882162880960",
-      appId: "1:882162880960:web:ad7a91babdab5ec31b3825"
-    };
-
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-    const database = firebase.database();
-
-    const accountStatus = document.getElementById("accountStatus");
-    const onlineList = document.getElementById("onlineList");
-    const messagesBox = document.getElementById("messages");
-    const chatName = document.getElementById("chatName");
-    const chatText = document.getElementById("chatText");
-    const chatStatus = document.getElementById("chatStatus");
-
-    // Account: sign up
-    document.getElementById("signupBtn").addEventListener("click", async () => {
-      const name = document.getElementById("userName").value.trim();
-      const email = document.getElementById("userEmail").value.trim();
-      const password = document.getElementById("userPassword").value;
-      if (!name || !email || password.length < 6) {
-        accountStatus.textContent = "Enter name, email and 6+ character password.";
-        return;
-      }
-      try {
-        const result = await auth.createUserWithEmailAndPassword(email, password);
-        await result.user.updateProfile({displayName:name});
-        accountStatus.textContent = "Account created successfully!";
-      } catch (error) {
-        accountStatus.textContent = error.message;
-      }
-    });
-
-    // Account: login
-    document.getElementById("loginBtn").addEventListener("click", async () => {
-      const email = document.getElementById("userEmail").value.trim();
-      const password = document.getElementById("userPassword").value;
-      if (!email || !password) {
-        accountStatus.textContent = "Enter your email and password.";
-        return;
-      }
-      try {
-        await auth.signInWithEmailAndPassword(email, password);
-        accountStatus.textContent = "Login successful!";
-      } catch (error) {
-        accountStatus.textContent = error.message;
-      }
-    });
-
-    // Account: logout
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      try {
-        await auth.signOut();
-        accountStatus.textContent = "Logged out!";
-      } catch (error) {
-        accountStatus.textContent = error.message;
-      }
-    });
-
-    // Profile
-    const profileName = document.getElementById("profileName");
-    const profileBio = document.getElementById("profileBio");
-    const profilePhoto = document.getElementById("profilePhoto");
-    const profilePreview = document.getElementById("profilePreview");
-    const profileEmail = document.getElementById("profileEmail");
-    const profileStatus = document.getElementById("profileStatus");
-
-    profilePhoto.addEventListener("input", () => {
-      const url = profilePhoto.value.trim();
-      if (url.startsWith("https://")) profilePreview.src = url;
-    });
-
-    auth.onAuthStateChanged(async user => {
-      if (!user) {
-        accountStatus.textContent = "Please login or create an account.";
-        profileStatus.textContent = "Please login first.";
-        profileEmail.textContent = "";
-        onlineList.textContent = "Login to see online friends.";
-        return;
-      }
-
-      accountStatus.textContent = "Welcome " + (user.displayName || user.email);
-      profileEmail.textContent = "Email: " + user.email;
-
-      try {
-        const profileDoc = await db.collection("profiles").doc(user.uid).get();
-        if (profileDoc.exists) {
-          const data = profileDoc.data();
-          profileName.value = data.name || "";
-          profileBio.value = data.bio || "";
-          profilePhoto.value = data.photoURL || "";
-          if (data.photoURL) profilePreview.src = data.photoURL;
-        }
-        profileStatus.textContent = "Profile ready!";
-      } catch (error) {
-        profileStatus.textContent = "Profile error: " + error.message;
-      }
-
-      // Set this user's online status
-      const userRef = database.ref("users/" + user.uid);
-      const connectedRef = database.ref(".info/connected");
-      connectedRef.on("value", snapshot => {
-        if (snapshot.val() === true) {
-          userRef.onDisconnect().update({
-            online:false,
-            lastSeen:firebase.database.ServerValue.TIMESTAMP
-          }).then(() => {
-            db.collection("profiles").doc(user.uid).get().then(doc => {
-              const data = doc.exists ? doc.data() : {};
-              return userRef.update({
-                displayName:data.name || user.displayName || "Friend",
-                photoURL:data.photoURL || "",
-                online:true,
-                lastSeen:firebase.database.ServerValue.TIMESTAMP
-              });
-            }).catch(error => console.error("Presence error:", error));
-          }).catch(error => console.error("Presence setup error:", error));
-        }
-      });
-    });
-
-    document.getElementById("saveProfile").addEventListener("click", async () => {
-      const user = auth.currentUser;
-      if (!user) {
-        profileStatus.textContent = "Please login first.";
-        return;
-      }
-      const name = profileName.value.trim();
-      const bio = profileBio.value.trim();
-      const photoURL = profilePhoto.value.trim();
-      if (!name) {
-        profileStatus.textContent = "Please enter your name.";
-        return;
-      }
-      if (photoURL && !photoURL.startsWith("https://")) {
-        profileStatus.textContent = "Please enter a valid HTTPS image link.";
-        return;
-      }
-      const button = document.getElementById("saveProfile");
-      button.disabled = true;
-      profileStatus.textContent = "Saving profile...";
-      try {
-        await db.collection("profiles").doc(user.uid).set({
-          name, bio, photoURL,
-          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-        });
-        await user.updateProfile({displayName:name});
-        await database.ref("users/" + user.uid).update({
-          displayName:name,
-          photoURL:photoURL,
-          online:true,
-          lastSeen:firebase.database.ServerValue.TIMESTAMP
-        });
-        profileStatus.textContent = "Profile saved successfully!";
-      } catch (error) {
-        profileStatus.textContent = "Save error: " + error.message;
-      } finally {
-        button.disabled = false;
-      }
-    });
-
-    // Online friends list and friend profile
-    let usersListener = null;
-    auth.onAuthStateChanged(user => {
-      if (usersListener) {
-        database.ref("users").off("value", usersListener);
-        usersListener = null;
-      }
-      if (!user) return;
-
-      usersListener = snapshot => {
-        onlineList.replaceChildren();
-        snapshot.forEach(friend => {
-          if (friend.key === user.uid) return;
-          const data = friend.val() || {};
-          const item = document.createElement("div");
-          item.style.cssText = "display:flex;align-items:center;gap:12px;padding:10px;cursor:pointer;border-bottom:1px solid #333;";
-
-          const img = document.createElement("img");
-          img.src = data.photoURL || "https://placehold.co/60x60";
-          img.alt = "Friend";
-          img.style.cssText = "width:55px;height:55px;border-radius:50%;object-fit:cover;";
-
-          const name = document.createElement("span");
-          name.textContent = (data.displayName || "Friend") + (data.online ? " 🟢 Online" : " ⚫ Offline");
-          item.append(img, name);
-
-          item.addEventListener("click", async () => {
-            try {
-              const doc = await db.collection("profiles").doc(friend.key).get();
-              const profile = doc.exists ? doc.data() : {};
-              document.getElementById("friendDP").src = profile.photoURL || data.photoURL || "https://placehold.co/120x120";
-              document.getElementById("friendName").textContent = profile.name || data.displayName || "Friend";
-              document.getElementById("friendBio").textContent = profile.bio || "No bio available";
-              const box = document.getElementById("friendProfile");
-              box.style.display = "block";
-              box.scrollIntoView({behavior:"smooth"});
-            } catch (error) {
-              accountStatus.textContent = "Friend profile error: " + error.message;
-            }
-          });
-          onlineList.appendChild(item);
-        });
-        if (!onlineList.children.length) onlineList.textContent = "No other users found yet.";
-      };
-      database.ref("users").on("value", usersListener, error => {
-        onlineList.textContent = "Friends error: " + error.message;
-      });
-    });
-
-    document.getElementById("closeFriendProfile").addEventListener("click", () => {
-      document.getElementById("friendProfile").style.display = "none";
-    });
-
-    // Public live chat
-    db.collection("messages").orderBy("createdAt","desc").limit(50).onSnapshot(snapshot => {
-      messagesBox.replaceChildren();
-      snapshot.docs.reverse().forEach(doc => {
-        const data = doc.data();
-        const item = document.createElement("div");
-        item.style.cssText = "padding:10px;margin:8px 0;background:#222;border-radius:8px;";
-        const sender = document.createElement("b");
-        sender.style.color = "#d4af37";
-        sender.textContent = data.sender || "Friend";
-        const message = document.createElement("p");
-        message.style.color = "white";
-        message.textContent = data.text || "";
-        const time = document.createElement("small");
-        time.style.color = "#aaa";
-        time.textContent = data.createdAt ? data.createdAt.toDate().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) : "Sending...";
-        item.append(sender, message, time);
-        messagesBox.appendChild(item);
-      });
-      messagesBox.scrollTop = messagesBox.scrollHeight;
-      chatStatus.textContent = "";
-    }, error => {
-      chatStatus.textContent = "Chat error: " + error.message;
-    });
-
-    document.getElementById("sendMessage").addEventListener("click", async () => {
-      const sender = chatName.value.trim();
-      const text = chatText.value.trim();
-      if (!sender || !text) {
-        chatStatus.textContent = "Enter your name and message.";
-        return;
-      }
-      const button = document.getElementById("sendMessage");
-      button.disabled = true;
-      try {
-        await db.collection("messages").add({
-          sender, text,
-          createdAt:firebase.firestore.FieldValue.serverTimestamp()
-        });
-        chatText.value = "";
-        chatStatus.textContent = "Message sent!";
-      } catch (error) {
-        chatStatus.textContent = "Error: " + error.message;
-      } finally {
-        button.disabled = false;
-      }
-    });
-
-    // Private chat - only one implementation
-    let privateCurrentUser = null;
-    let privateUnsubscribe = null;
-    let privateFriendsListener = null;
-    const privateFriendSelect = document.getElementById("chatFriend");
-    const privateMessagesBox = document.getElementById("privateMessages");
-    const privateTextBox = document.getElementById("privateText");
-    const privateSendButton = document.getElementById("sendPrivate");
-    const privateStatus = document.getElementById("privateStatus");
-
-    auth.onAuthStateChanged(user => {
-      privateCurrentUser = user;
-      if (privateUnsubscribe) {
-        privateUnsubscribe();
-        privateUnsubscribe = null;
-      }
-      if (privateFriendsListener) {
-        database.ref("users").off("value", privateFriendsListener);
-        privateFriendsListener = null;
-      }
-      if (!user) {
-        privateFriendSelect.innerHTML = '<option value="">Login first</option>';
-        privateMessagesBox.textContent = "Please login first.";
-        return;
-      }
-      privateFriendsListener = snapshot => {
-        const oldValue = privateFriendSelect.value;
-        privateFriendSelect.innerHTML = '<option value="">Select Friend</option>';
-        snapshot.forEach(friend => {
-          if (friend.key === user.uid) return;
-          
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">WB</div><div><h1>WAQAS BALOUCH</h1><small>CONNECT • CHAT • SHARE</small></div></div><div class="pill">PERSONAL SPACE</div></header>
+<section id="authView">
+<div class="hero"><h2>Your space.<br><span class="glow">Your people.</span></h2><p>A fresh place to connect with friends and share messages.</p></div>
+<div class="card auth">
+<div class="tabs"><button id="loginTab" class="active" type="button">LOGIN</button><button id="signupTab" class="secondary" type="button">SIGN UP</button></div>
+<form id="authForm">
+<div class="field"><label for="name">Your name <span id="nameOptional" class="hint">(for sign up)</span></label><input id="name" autocomplete="name" placeholder="Enter your name"></div>
+<div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters"></div>
+<button class="wide" id="submitAuth" type="submit">LOGIN</button>
+<button class="wide secondary" id="resetBtn" type="button">FORGOT PASSWORD?</button>
+<div class="msg" id="authMsg" role="status"></div>
+</form>
+<p class="hint">Your account is secured by Firebase Authentication. Never share your password with anyone.</p>
+</div></section>
+<section id="appView" class="hidden">
+<div class="dashboard">
+<aside class="card side"><div class="profile"><div class="avatar" id="avatar">W</div><div><strong id="displayName">Welcome</strong><small id="displayEmail"></small></div></div><h3>Menu</h3><div class="nav"><button class="active" data-page="public">🌐 Public Chat</button><button data-page="profile">👤 My Profile</button><button data-page="private">🔒 Private Chat</button></div><button class="secondary wide" id="logoutBtn" style="margin-top:18px">LOG OUT</button></aside>
+<main class="card content">
+<div id="publicPage"><h3>🌐 Public Chat</h3><p class="sectionnote">Messages shared here can be seen by signed-in members.</p><div class="chatbox" id="publicMessages" aria-live="polite"></div><form class="sendrow" id="publicForm"><input id="publicText" maxlength="500" placeholder="Write a message..." required><button>Send</button></form><div class="msg" id="publicMsg"></div></div>
+<div id="profilePage" class="hidden"><h3>👤 My Profile</h3><div class="field"><label>Your display name</label><input id="profileName" maxlength="40" placeholder="Your name"></div><button id="saveProfile">Save profile</button><div class="msg" id="profileMsg"></div><p class="sectionnote">Your email: <span id="profileEmail"></span></p></div>
+<div id="privatePage" class="hidden"><h3>🔒 Private Chat</h3><p class="sectionnote">Private chat will be enabled after the database rules and friend lookup are configured safely. This starter keeps your account and public chat separate.</p><div class="field"><label>Friend's email</label><input type="email" id="friendEmail" placeholder="friend@example.com"></div><div class="field"><label>Message</label><textarea id="privateDraft" rows="3" placeholder="Write a private message"></textarea></div><button id="privateInfo" class="secondary">How private chat works</button><div class="msg" id="privateMsg"></div></div>
+</main></div></section>
+<div class="footer">WAQAS BALOUCH • Built for mobile</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDBdkhEsXXNSf5xGq8CB8rOdwXBNjDRaFk",
+  authDomain: "waqas-website.firebaseapp.com",
+  databaseURL: "https://waqas-website-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "waqas-website",
+  storageBucket: "waqas-website.firebasestorage.app",
+  messagingSenderId: "882162880960",
+  appId: "1:882162880960:web:ad7a91babdab5ec31b3825"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.database();
+const $=id=>document.getElementById(id);
+let mode="login", currentUser=null, publicListener=null;
+function message(id,text,error=false){$(id).textContent=text;$(id).classList.toggle("error",error)}
+function friendlyError(e){
+ const code=e&&e.code||"";
+ const map={
+ "auth/email-already-in-use":"This email already has an account. Please use Login.",
+ "auth/invalid-credential":"Email or password is incorrect. Try Forgot Password if needed.",
+ "auth/invalid-email":"Please enter a valid email address.",
+ "auth/weak-password":"Choose a password with at least 6 characters.",
+ "auth/user-not-found":"No account found with this email. Please Sign Up.",
+ "auth/wrong-password":"Password is incorrect. Try Forgot Password.",
+ "auth/too-many-requests":"Too many attempts. Please wait and try again.",
+ "auth/network-request-failed":"Internet connection problem. Check your connection.",
+ "PERMISSION_DENIED":"Database permission denied. Firebase database rules need setup."
+ };
+ return map[code]||e.message||"Something went wrong. Please try again.";
+}
+function setMode(next){mode=next;$("loginTab").classList.toggle("active",mode==="login");$("signupTab").classList.toggle("active",mode==="signup");$("loginTab").classList.toggle("secondary",mode!=="login");$("signupTab").classList.toggle("secondary",mode!=="signup");$("name").required=mode==="signup";$("name").parentElement.classList.toggle("hidden",mode!=="signup");$("submitAuth").textContent=mode==="login"?"LOGIN":"CREATE ACCOUNT";$("authMsg").textContent="";}
+$("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();message("authMsg","Please wait...");$("submitAuth").disabled=true;
+ const email=$("email").value.trim(),pass=$("password").value;
+ try{
+  if(mode==="signup"){const cred=await auth.createUserWithEmailAndPassword(email,pass);const name=$("name").value.trim()||email.split("@")[0];await cred.user.updateProfile({displayName:name});await db.ref("users/"+cred.user.uid).set({name,email,createdAt:firebase.database.ServerValue.TIMESTAMP});}
+  else await auth.signInWithEmailAndPassword(email,pass);
+ }catch(err){message("authMsg",friendlyError(err),true);}finally{$("submitAuth").disabled=false;}
+});
+$("resetBtn").onclick=async()=>{const email=$("email").value.trim();if(!email){message("authMsg","Enter your email address first.",true);return;}try{await auth.sendPasswordResetEmail(email);message("authMsg","Password reset email sent. Check your inbox and spam folder.");}catch(e){message("authMsg",friendlyError(e),true);}};
+$("logoutBtn").onclick=()=>auth.signOut();
+function showPage(page){["public","profile","private"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ $("authView").classList.toggle("hidden",!!user);$("appView").classList.toggle("hidden",!user);
+ if(!user){if(publicListener){db.ref("publicMessages").off("value",publicListener);publicListener=null;}return;}
+ const name=user.displayName||user.email.split("@")[0];$("displayName").textContent=name;$("displayEmail").textContent=user.email;$("avatar").textContent=name.charAt(0).toUpperCase();$("profileName").value=name;$("profileEmail").textContent=user.email;
+ showPage("public");startPublicChat();
+});
+function startPublicChat(){const ref=db.ref("publicMessages").limitToLast(80);publicListener=snap=>{const box=$("publicMessages");box.innerHTML="";snap.forEach(child=>{const m=child.val()||{};const el=document.createElement("div");el.className="bubble"+(m.uid===currentUser.uid?" mine":"");const who=document.createElement("small");who.textContent=(m.name||"Member")+" • "+(m.email||"");const body=document.createElement("div");body.textContent=m.text||"";el.append(who,body);box.appendChild(el);});box.scrollTop=box.scrollHeight;};ref.on("value",publicListener,err=>message("publicMsg",friendlyError(err),true));}
+$("publicForm").onsubmit=async e=>{e.preventDefault();const text=$("publicText").value.trim();if(!text||!currentUser)return;message("publicMsg","Sending...");try{await db.ref("publicMessages").push({uid:currentUser.uid,name:currentUser.displayName||currentUser.email.split("@")[0],email:currentUser.email,text,createdAt:firebase.database.ServerValue.TIMESTAMP});$("publicText").value="";message("publicMsg","");}catch(err){message("publicMsg",friendlyError(err),true);}};
+$("saveProfile").onclick=async()=>{if(!currentUser)return;const name=$("profileName").value.trim();if(!name){message("profileMsg","Please enter a name.",true);return;}try{await currentUser.updateProfile({displayName:name});await db.ref("users/"+currentUser.uid).update({name,email:currentUser.email});$("displayName").textContent=name;$("avatar").textContent=name[0].toUpperCase();message("profileMsg","Profile updated.");}catch(e){message("profileMsg",friendlyError(e),true);}};
+$("privateInfo").onclick=()=>message("privateMsg","To add real private messaging, we must first configure secure per-user database rules and a friend-approval system. Do not make the whole database publicly writable.");
+setMode("login");
+</script>
+</body>
+</html>
