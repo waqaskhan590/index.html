@@ -172,3 +172,361 @@ $("saveProfile").onclick=async()=>{
   message("profileMsg","Profile saved.");
  }catch(e){message("profileMsg",friendlyError(e),true)}
 };
+  function makeCode(){
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+ let s="";
+ for(let i=0;i<8;i++)s+=chars[Math.floor(Math.random()*chars.length)];
+ return s;
+}
+
+async function ensureFriendCode(){
+ const uid=currentUser.uid;
+ const profileSnap=await db.ref("publicProfiles/"+uid).once("value");
+ let code=profileSnap.child("friendCode").val();
+
+ if(code){
+  const codeSnap=await db.ref("friendCodes/"+code).once("value");
+  if(codeSnap.child("uid").val()===uid){
+   setCodeUI(code);
+   return code;
+  }
+ }
+
+ for(let i=0;i<8;i++){
+  const candidate=makeCode();
+  const ref=db.ref("friendCodes/"+candidate);
+  const result=await ref.transaction(old=>old===null?{
+   uid,
+   name:currentUser.displayName||"Member"
+  }:undefined);
+
+  if(result.committed){
+   await db.ref("publicProfiles/"+uid).set({
+    name:currentUser.displayName||"Member",
+    friendCode:candidate
+   });
+   setCodeUI(candidate);
+   return candidate;
+  }
+ }
+ throw new Error("Could not create Friend Code. Try again.");
+}
+
+function setCodeUI(code){
+ $("myFriendCode").textContent=code;
+ $("privateMyCode").textContent=code;
+}
+
+async function copyCode(){
+ const code=$("privateMyCode").textContent;
+ if(!code||code==="--------")return;
+ try{
+  await navigator.clipboard.writeText(code);
+  message("requestMsg","Friend Code copied.");
+ }catch(e){
+  message("requestMsg","Your Friend Code is "+code);
+ }
+}
+
+$("copyMyCode").onclick=copyCode;
+$("copyPrivateCode").onclick=copyCode;
+
+const oldShowPage=showPage;
+showPage=function(page){
+ oldShowPage(page);
+ if(page==="private"&&currentUser)loadPrivateArea();
+};
+
+async function syncMyFriendships(){
+ const uid=currentUser.uid;
+ const [incoming,outgoing]=await Promise.all([
+  db.ref("friendRequests/"+uid).once("value"),
+  db.ref("outgoingRequests/"+uid).once("value")
+ ]);
+ const tasks=[];
+ incoming.forEach(s=>{
+  if(s.child("status").val()==="accepted")
+   tasks.push(db.ref("friendships/"+uid+"/"+s.key).set(true));
+ });
+ outgoing.forEach(s=>{
+  if(s.child("status").val()==="accepted")
+   tasks.push(db.ref("friendships/"+uid+"/"+s.key).set(true));
+ });
+ await Promise.all(tasks);
+}
+
+async function loadPrivateArea(){
+ try{
+  await ensureFriendCode();
+  await syncMyFriendships();
+  await loadRequestsAndFriends();
+ }catch(e){
+  message("requestMsg",friendlyError(e),true);
+ }
+}
+
+async function sendFriendRequest(){
+ const code=$("friendCodeInput").value.trim().toUpperCase();
+ if(!/^[A-HJ-NP-Z2-9]{8}$/.test(code)){
+  message("requestMsg","Enter a valid 8-character Friend Code.",true);
+  return;
+ }
+
+ message("requestMsg","Checking Friend Code...");
+ try{
+  const snap=await db.ref("friendCodes/"+code).once("value");
+  if(!snap.exists()){
+   message("requestMsg","Friend Code not found.",true);
+   return;
+  }
+
+  const target=snap.val();
+  const toUid=target.uid;
+  const fromUid=currentUser.uid;
+
+  if(!toUid||toUid===fromUid){
+   message("requestMsg","You cannot add your own code.",true);
+   return;
+  }
+
+  const existing=await db.ref("friendRequests/"+toUid+"/"+fromUid).once("value");
+  if(existing.exists()){
+   message("requestMsg","Request already exists.",true);
+   return;
+  }
+
+  await Promise.all([
+   db.ref("friendRequests/"+toUid+"/"+fromUid).set({
+    status:"pending",
+    fromUid,
+    toUid,
+    name:currentUser.displayName||"Member"
+   }),
+   db.ref("outgoingRequests/"+fromUid+"/"+toUid).set({
+    status:"pending",
+    toUid,
+    fromUid
+   })
+  ]);
+
+  $("friendCodeInput").value="";
+  message("requestMsg","Friend request sent.");
+ }catch(e){
+  message("requestMsg",friendlyError(e),true);
+ }
+}
+
+$("sendRequestBtn").onclick=sendFriendRequest;
+
+async function loadRequestsAndFriends(){
+ const uid=currentUser.uid;
+ const [incoming,edges]=await Promise.all([
+  db.ref("friendRequests/"+uid).once("value"),
+  db.ref("friendships/"+uid).once("value")
+ ]);
+
+ const incomingBox=$("incomingList");
+ incomingBox.innerHTML="";
+ let pending=0;
+
+ incoming.forEach(s=>{
+  const r=s.val()||{};
+  if(r.status!=="pending")return;
+  pending++;
+
+  const item=document.createElement("div");
+  item.className="item";
+
+  const info=document.createElement("div");
+  info.textContent=r.name||"Member";
+
+  const actions=document.createElement("div");
+  actions.className="rowline";
+
+  const accept=document.createElement("button");
+  accept.className="smallbtn";
+  accept.textContent="Accept";
+  accept.onclick=()=>respondRequest(s.key,true);
+
+  const decline=document.createElement("button");
+  decline.className="danger smallbtn";
+  decline.textContent="Decline";
+  decline.onclick=()=>respondRequest(s.key,false);
+
+  actions.append(accept,decline);
+  item.append(info,actions);
+  incomingBox.append(item);
+ });
+
+ if(!pending)incomingBox.innerHTML='<span class="hint">No pending requests.</span>';
+
+ friendRecords={};
+ edges.forEach(s=>{
+  if(s.val()===true)friendRecords[s.key]={uid:s.key};
+ });
+
+ const friendsBox=$("friendsList");
+ friendsBox.innerHTML="";
+ const friendIds=Object.keys(friendRecords);
+
+ if(!friendIds.length){
+  friendsBox.innerHTML='<span class="hint">No accepted friends yet.</span>';
+  closePrivateChat();
+  return;
+ }
+
+ for(const friendUid of friendIds){
+  let label="Friend";
+  const profile=await db.ref("publicProfiles/"+friendUid).once("value");
+  label=profile.child("name").val()||"Friend";
+  friendRecords[friendUid].name=label;
+
+  const btn=document.createElement("button");
+  btn.className="friend-btn";
+  btn.textContent=label;
+  btn.onclick=()=>openPrivateChat(friendUid,label);
+  friendsBox.appendChild(btn);
+ }
+}
+
+async function respondRequest(fromUid,accepted){
+ const uid=currentUser.uid;
+ try{
+  const ref=db.ref("friendRequests/"+uid+"/"+fromUid);
+  const snap=await ref.once("value");
+  if(!snap.exists())throw new Error("Request not found.");
+
+  await ref.update({
+   status:accepted?"accepted":"declined"
+  });
+
+  const outRef=db.ref("outgoingRequests/"+fromUid+"/"+uid);
+  const outSnap=await outRef.once("value");
+  if(outSnap.exists()){
+   await outRef.update({
+    status:accepted?"accepted":"declined"
+   });
+  }
+
+  if(accepted){
+   await db.ref("friendships/"+uid+"/"+fromUid).set(true);
+  }
+
+  message("requestMsg",accepted?"Friend request accepted.":"Request declined.");
+  await syncMyFriendships();
+  await loadRequestsAndFriends();
+ }catch(e){
+  message("requestMsg",friendlyError(e),true);
+ }
+}
+
+function pairPath(a,b){
+ return a<b?[a,b]:[b,a];
+}
+
+async function openPrivateChat(friendUid,name){
+ selectedFriend=friendUid;
+ $("privateChatEmpty").classList.add("hidden");
+ $("privateChatArea").classList.remove("hidden");
+ $("chatFriendName").textContent=name;
+
+ if(privateListener){
+  const [a,b]=pairPath(currentUser.uid,friendUid);
+  db.ref("privateMessages/"+a+"/"+b).off("value",privateListener);
+  privateListener=null;
+ }
+
+ const [a,b]=pairPath(currentUser.uid,friendUid);
+ const ref=db.ref("privateMessages/"+a+"/"+b).limitToLast(100);
+
+ privateListener=snap=>{
+  const box=$("privateMessages");
+  box.innerHTML="";
+
+  snap.forEach(child=>{
+   const m=child.val()||{};
+   const el=document.createElement("div");
+   el.className="bubble"+(m.senderId===currentUser.uid?" mine":"");
+
+   const who=document.createElement("small");
+   who.textContent=m.senderId===currentUser.uid?"You":name;
+
+   const body=document.createElement("div");
+   body.textContent=m.text||"";
+
+   el.append(who,body);
+   box.appendChild(el);
+  });
+
+  box.scrollTop=box.scrollHeight;
+ };
+
+ ref.on("value",privateListener,e=>{
+  message("privateChatMsg",friendlyError(e),true);
+ });
+}
+
+function closePrivateChat(){
+ selectedFriend=null;
+ $("privateChatArea").classList.add("hidden");
+ $("privateChatEmpty").classList.remove("hidden");
+}
+
+$("privateForm").onsubmit=async e=>{
+ e.preventDefault();
+ const text=$("privateText").value.trim();
+ if(!text||!currentUser||!selectedFriend)return;
+
+ const [a,b]=pairPath(currentUser.uid,selectedFriend);
+ try{
+  await db.ref("privateMessages/"+a+"/"+b).push({
+   senderId:currentUser.uid,
+   receiverId:selectedFriend,
+   text,
+   createdAt:firebase.database.ServerValue.TIMESTAMP
+  });
+  $("privateText").value="";
+  message("privateChatMsg","");
+ }catch(err){
+  message("privateChatMsg",friendlyError(err),true);
+ }
+};
+
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ $("authView").classList.toggle("hidden",!!user);
+ $("appView").classList.toggle("hidden",!user);
+
+ if(!user){
+  if(publicListener){
+   db.ref("publicMessages").off("value",publicListener);
+   publicListener=null;
+  }
+  if(privateListener){
+   privateListener=null;
+  }
+  selectedFriend=null;
+  return;
+ }
+
+ const name=user.displayName||user.email.split("@")[0];
+ $("displayName").textContent=name;
+ $("displayEmail").textContent=user.email;
+ $("avatar").textContent=name.charAt(0).toUpperCase();
+ $("profileName").value=name;
+ $("profileEmail").textContent=user.email;
+
+ showPage("public");
+ startPublicChat();
+
+ try{
+  await ensureFriendCode();
+ }catch(e){
+  console.warn(e);
+ }
+});
+
+setMode("login");
+</script>
+</body>
+</html>
