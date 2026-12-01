@@ -166,7 +166,7 @@ $("saveProfile").onclick=async()=>{
  try{
   await currentUser.updateProfile({displayName:name});
   await db.ref("users/"+currentUser.uid+"/name").set(name);
-  await db.ref("publicProfiles/"+currentUser.uid).set({name});
+  await db.ref("publicProfiles/"+currentUser.uid).update({name});
   $("displayName").textContent=name;
   $("avatar").textContent=name.charAt(0).toUpperCase();
   message("profileMsg","Profile saved.");
