@@ -1,277 +1,1087 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="fQzTvGZXaA2m2ZGxW9fu9mdFoHuNIkZ8rdGulKAvFGY" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b16">
-<title>WAQAS BALOUCH — Version 1.1</title>
+<title>WAQAS BALOUCH — Version 1.2</title>
 <style>
-:root{--bg:#070b16;--panel:#101a2d;--panel2:#0c1424;--blue:#39a7ff;--cyan:#65e4ff;--text:#eef6ff;--muted:#91a4bd;--line:#203451;--danger:#ff7185;--green:#69e6ae}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#102e54 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#102a45 0,transparent 32%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 16px;color:#04101d;background:linear-gradient(110deg,var(--blue),var(--cyan));font-weight:750;box-shadow:0 8px 24px #1e9bff24}button.secondary{background:#172840;color:var(--text);border:1px solid var(--line);box-shadow:none}button.danger{background:#3b1b2b;color:#ffdce2;border:1px solid #713448;box-shadow:none}button:disabled{opacity:.5;cursor:not-allowed}
-.wrap{width:min(1040px,100%);margin:auto;padding:24px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#39a7ff,#7af0ff);display:grid;place-items:center;color:#06101e;font-weight:950;font-size:19px;box-shadow:0 0 28px #39a7ff55}.brand h1{font-size:18px;letter-spacing:1.8px;margin:0}.brand small{color:var(--muted);letter-spacing:2px}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:var(--muted);font-size:12px}
-.hero{text-align:center;margin:30px auto 28px;max-width:660px}.hero h2{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-1.8px}.glow{color:var(--cyan);text-shadow:0 0 24px #39a7ff65}.hero p{color:var(--muted);line-height:1.6;margin:0}
-.card{background:linear-gradient(145deg,#122039ef,#0c1424f5);border:1px solid #294362;border-radius:22px;padding:22px;box-shadow:0 18px 55px #0005;backdrop-filter:blur(14px)}
-.auth{width:min(460px,100%);margin:0 auto}.tabs{display:flex;gap:8px;background:#081221;padding:5px;border-radius:14px;margin-bottom:18px}.tabs button{flex:1}.tabs button.active{background:linear-gradient(110deg,var(--blue),var(--cyan));color:#04101d}.tabs button:not(.active){background:transparent;color:var(--muted);box-shadow:none}
-.field{margin:13px 0}.field label{display:block;color:#c4d5e9;font-size:13px;margin:0 0 7px}.field input,.field textarea{width:100%;border:1px solid #29415f;background:#081323;color:var(--text);border-radius:12px;padding:13px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #39a7ff1a}.wide{width:100%;margin-top:8px}.hint{color:var(--muted);font-size:12px;line-height:1.5}.msg{margin-top:12px;min-height:20px;color:var(--cyan);font-size:13px;overflow-wrap:anywhere}.msg.error{color:var(--danger)}.hidden{display:none!important}
-.dashboard{display:grid;grid-template-columns:250px 1fr;gap:16px}.side h3,.content h3{margin:0 0 14px}.profile{display:flex;align-items:center;gap:12px;margin-bottom:18px}.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#248cff,#75edff);display:grid;place-items:center;color:#06101d;font-weight:900;font-size:19px}.profile small{display:block;color:var(--muted);overflow-wrap:anywhere;max-width:165px}.nav{display:grid;gap:8px}.nav button{text-align:left;background:#0a1526;color:#dcecff;border:1px solid var(--line);box-shadow:none}.nav button.active{border-color:var(--blue);background:#102746}
-.chatbox{height:340px;overflow:auto;background:#07111f;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}.bubble{padding:10px 12px;background:#142944;border:1px solid #294563;border-radius:13px;margin:8px 0;max-width:90%;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:#12375a;border-color:#23639a}.bubble small{display:block;color:#93b4d5;font-size:11px;margin-bottom:4px}.sendrow{display:flex;gap:8px}.sendrow input{flex:1;min-width:0}.sendrow button{white-space:nowrap}
-.sectionnote{color:var(--muted);font-size:13px;line-height:1.5}.footer{text-align:center;color:#61758e;font-size:12px;margin-top:28px}.rowline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rowline input{flex:1;min-width:150px}.friendcode{font-size:20px;font-weight:850;letter-spacing:3px;color:var(--cyan);padding:12px;background:#07111f;border:1px dashed #3974a4;border-radius:12px;display:inline-block}.list{display:grid;gap:9px;margin:12px 0}.item{background:#091627;border:1px solid var(--line);padding:12px;border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.item small{display:block;color:var(--muted);margin-top:3px}.item button{padding:9px 12px}.private-layout{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1.5fr);gap:14px}.friend-list{max-height:300px;overflow:auto}.friend-btn{width:100%;text-align:left;background:#0a1526;color:var(--text);border:1px solid var(--line);box-shadow:none;margin:4px 0}.friend-btn.active{border-color:var(--cyan);background:#102746}.smallbtn{padding:8px 11px;font-size:12px}
-body.light-mode{--bg:#edf5ff;--panel:#fff;--panel2:#f4f8ff;--text:#10233b;--muted:#52677f;--line:#c9d9eb;background:linear-gradient(135deg,#eaf5ff,#f8fbff)}body.light-mode .card{background:#ffffffed;border-color:#d5e2f0;box-shadow:0 12px 35px #24466b18}body.light-mode .chatbox,body.light-mode .friendcode{background:#f0f6fd;color:#10233b}body.light-mode .bubble{background:#e2efff;color:#10233b;border-color:#c4daf2}body.light-mode .bubble.mine{background:#cce8ff;border-color:#9bcdf5}body.light-mode .nav button,body.light-mode .friend-btn,body.light-mode .item{background:#f4f8ff;color:#10233b;border-color:#d5e2f0}body.light-mode .field input,body.light-mode .field textarea{background:#f7fbff;color:#10233b;border-color:#c9d9eb}
-@media(max-width:720px){.dashboard{grid-template-columns:1fr}.side{padding:16px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:16px}.top{margin-bottom:18px}.hero{margin:24px auto}.card{padding:18px}.private-layout{grid-template-columns:1fr}.friend-list{max-height:190px}}
+:root{
+--bg:#070b16;--panel:#101a2d;--blue:#39a7ff;
+--cyan:#65e4ff;--text:#eef6ff;--muted:#91a4bd;
+--line:#203451;--danger:#ff7185;--green:#69e6ae
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:radial-gradient(ellipse at 15% 0%,#102e54,transparent 38%),var(--bg);
+color:var(--text);font:15px system-ui,sans-serif;min-height:100vh
+}
+button,input,textarea{font:inherit}
+button{
+cursor:pointer;border:0;border-radius:13px;padding:12px 16px;
+color:#04101d;background:linear-gradient(110deg,var(--blue),var(--cyan));
+font-weight:750
+}
+button.secondary{background:#172840;color:var(--text);border:1px solid var(--line)}
+button.danger{background:#3b1b2b;color:#ffdce2}
+button:disabled{opacity:.5}
+.wrap{width:min(1040px,100%);margin:auto;padding:24px 16px 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+width:44px;height:44px;border-radius:15px;
+background:linear-gradient(135deg,#39a7ff,#7af0ff);
+display:grid;place-items:center;color:#06101e;font-weight:950;font-size:19px
+}
+.brand h1{font-size:18px;letter-spacing:1.8px;margin:0}
+.brand small{color:var(--muted);letter-spacing:2px}
+.pill{border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:var(--muted);font-size:12px}
+.hero{text-align:center;margin:30px auto;max-width:660px}
+.hero h2{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:0 0 12px}
+.glow{color:var(--cyan);text-shadow:0 0 24px #39a7ff65}
+.hero p,.sectionnote{color:var(--muted);line-height:1.6}
+.card{
+background:linear-gradient(145deg,#122039ef,#0c1424f5);
+border:1px solid #294362;border-radius:22px;padding:22px;
+box-shadow:0 18px 55px #0005
+}
+.auth{width:min(460px,100%);margin:auto}
+.tabs{display:flex;gap:8px;background:#081221;padding:5px;border-radius:14px;margin-bottom:18px}
+.tabs button{flex:1}
+.tabs button:not(.active){background:transparent;color:var(--muted)}
+.field{margin:13px 0}
+.field label{display:block;color:#c4d5e9;font-size:13px;margin-bottom:7px}
+.field input,.field textarea{
+width:100%;border:1px solid #29415f;background:#081323;
+color:var(--text);border-radius:12px;padding:13px;outline:none
+}
+.field input:focus{border-color:var(--blue)}
+.wide{width:100%;margin-top:8px}
+.hint{color:var(--muted);font-size:12px;line-height:1.5}
+.msg{margin-top:12px;min-height:20px;color:var(--cyan);font-size:13px}
+.msg.error{color:var(--danger)}
+.hidden{display:none!important}
+.dashboard{display:grid;grid-template-columns:250px 1fr;gap:16px}
+.profile{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.avatar{
+width:52px;height:52px;border-radius:50%;
+background:linear-gradient(135deg,#248cff,#75edff);
+display:grid;place-items:center;color:#06101d;font-weight:900;
+font-size:19px;overflow:hidden
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.nav{display:grid;gap:8px}
+.nav button{text-align:left;background:#0a1526;color:#dcecff;border:1px solid var(--line)}
+.nav button.active{border-color:var(--blue);background:#102746}
+.chatbox{
+height:340px;overflow:auto;background:#07111f;
+border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0
+}
+.bubble{
+padding:10px 12px;background:#142944;border:1px solid #294563;
+border-radius:13px;margin:8px 0;max-width:90%;overflow-wrap:anywhere
+}
+.bubble.mine{margin-left:auto;background:#12375a;border-color:#23639a}
+.bubble small{display:block;color:#93b4d5;font-size:11px;margin-bottom:4px}
+.sendrow{display:flex;gap:8px}
+.sendrow input{flex:1;min-width:0}
+.sendrow button{white-space:nowrap}
+.rowline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rowline input{flex:1;min-width:150px}
+.friendcode{
+font-size:20px;font-weight:850;letter-spacing:3px;color:var(--cyan);
+padding:12px;background:#07111f;border:1px dashed #3974a4;border-radius:12px
+}
+.list{display:grid;gap:9px;margin:12px 0}
+.item{
+background:#091627;border:1px solid var(--line);padding:12px;
+border-radius:13px;display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap
+}
+.item button{padding:9px 12px}
+.private-layout{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1.5fr);gap:14px}
+.friend-list{max-height:300px;overflow:auto}
+.friend-btn{
+width:100%;text-align:left;background:#0a1526;color:var(--text);
+border:1px solid var(--line);margin:4px 0
+}
+.friend-btn.active{border-color:var(--cyan);background:#102746}
+.smallbtn{padding:8px 11px;font-size:12px}
+.footer{text-align:center;color:#61758e;font-size:12px;margin-top:28px}
+@media(max-width:720px){
+.dashboard{grid-template-columns:1fr}
+.nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.content{padding:16px}
+.private-layout{grid-template-columns:1fr}
+.friend-list{max-height:190px}
+.top{margin-bottom:18px}
+.card{padding:18px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="logo">WB</div><div><h1>WAQAS BALOUCH</h1><small>CONNECT • CHAT • SHARE · VERSION 1.1</small></div></div><div class="rowline"><span class="pill" id="presencePill">PERSONAL SPACE</span><button class="secondary smallbtn" id="themeToggle" type="button">Light mode</button></div></header>
+<header class="top">
+<div class="brand">
+<div class="logo">WB</div>
+<div>
+<h1>WAQAS BALOUCH</h1>
+<small>CONNECT • CHAT • SHARE · VERSION 1.2</small>
+</div>
+</div>
+<div class="rowline">
+<span class="pill" id="presencePill">PERSONAL SPACE</span>
+<button class="secondary smallbtn" id="themeToggle" type="button">Light mode</button>
+</div>
+</header>
+
 <section id="authView">
-<div class="hero"><h2>Your space.<br><span class="glow">Your people.</span></h2><p>A fresh place to connect with friends and share messages.</p></div>
+<div class="hero">
+<h2>Your space.<br><span class="glow">Your people.</span></h2>
+<p>A premium place to connect with friends and share messages.</p>
+</div>
 <div class="card auth">
-<div class="tabs"><button id="loginTab" class="active" type="button">LOGIN</button><button id="signupTab" class="secondary" type="button">SIGN UP</button></div>
+<div class="tabs">
+<button id="loginTab" class="active" type="button">LOGIN</button>
+<button id="signupTab" class="secondary" type="button">SIGN UP</button>
+</div>
 <form id="authForm">
-<div class="field hidden" id="nameField"><label for="name">Your name</label><input id="name" autocomplete="name" placeholder="Enter your name"></div>
-<div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters"></div>
-<button class="wide" id="submitAuth" type="submit">LOGIN</button><button class="wide secondary" id="resetBtn" type="button">FORGOT PASSWORD?</button><div class="msg" id="authMsg" role="status"></div>
-</form><p class="hint">Your account is secured by Firebase Authentication. Never share your password with anyone.</p>
-</div></section>
+<div class="field hidden" id="nameField">
+<label>Your name</label>
+<input id="name" autocomplete="name" placeholder="Enter your name">
+</div>
+<div class="field">
+<label>Email address</label>
+<input id="email" type="email" required placeholder="you@example.com">
+</div>
+<div class="field">
+<label>Password</label>
+<input id="password" type="password" required minlength="6" placeholder="At least 6 characters">
+</div>
+<button class="wide" id="submitAuth">LOGIN</button>
+<button class="wide secondary" id="resetBtn" type="button">FORGOT PASSWORD?</button>
+<div class="msg" id="authMsg"></div>
+</form>
+<p class="hint">Your account is secured by Firebase Authentication.</p>
+</div>
+</section>
+
 <section id="appView" class="hidden">
 <div class="dashboard">
-<aside class="card side"><div class="profile"><div class="avatar" id="avatar">W</div><div><strong id="displayName">Welcome</strong><small id="displayEmail"></small></div></div><h3>Menu</h3><div class="nav"><button class="active" data-page="public">🌐 Public Chat</button><button data-page="profile">👤 My Profile</button><button data-page="private">🔒 Private Chat</button></div><button class="secondary wide" id="logoutBtn" style="margin-top:18px">LOG OUT</button></aside>
+<aside class="card side">
+<div class="profile">
+<div class="avatar" id="avatar">W</div>
+<div>
+<strong id="displayName">Welcome</strong>
+<small id="displayEmail"></small>
+</div>
+</div>
+<h3>Menu</h3>
+<div class="nav">
+<button class="active" data-page="public">🌐 Public Chat</button>
+<button data-page="profile">👤 My Profile</button>
+<button data-page="private">🔒 Private Chat</button>
+</div>
+<button class="secondary wide" id="logoutBtn">LOG OUT</button>
+</aside>
+
 <main class="card content">
-<div id="publicPage"><h3>🌐 Public Chat</h3><p class="sectionnote">Messages shared here can be seen by signed-in members.</p><div class="chatbox" id="publicMessages" aria-live="polite"></div><form class="sendrow" id="publicForm"><input id="publicText" maxlength="500" placeholder="Write a message..." required><button>Send</button></form><div class="msg" id="publicMsg"></div></div>
-<div id="profilePage" class="hidden"><h3>👤 My Profile</h3><div class="field"><label>Your display name</label><input id="profileName" maxlength="40" placeholder="Your name"></div><button id="saveProfile">Save profile</button><div class="msg" id="profileMsg"></div><p class="sectionnote">Your email: <span id="profileEmail"></span></p><hr style="border-color:var(--line);margin:20px 0"><p class="sectionnote">Your Friend Code</p><div class="friendcode" id="myFriendCode">--------</div> <button class="secondary smallbtn" id="copyMyCode">Copy code</button></div>
+<div id="publicPage">
+<h3>🌐 Public Chat</h3>
+<p class="sectionnote">Messages shared here can be seen by signed-in members.</p>
+<div class="chatbox" id="publicMessages"></div>
+<form class="sendrow" id="publicForm">
+<input id="publicText" maxlength="500" placeholder="Write a message..." required>
+<button>Send</button>
+</form>
+<div class="msg" id="publicMsg"></div>
+</div>
+
+<div id="profilePage" class="hidden">
+<h3>👤 My Profile</h3>
+<div class="avatar" id="profileAvatar">W</div>
+<div class="field">
+<label>Profile Picture</label>
+<input id="photoFile" type="file" accept="image/*">
+</div>
+<button id="uploadPhoto">Upload Picture</button>
+<div class="msg" id="photoMsg"></div>
+<div class="field">
+<label>Your display name</label>
+<input id="profileName" maxlength="40" placeholder="Your name">
+</div>
+<button id="saveProfile">Save profile</button>
+<div class="msg" id="profileMsg"></div>
+<p class="sectionnote">Your email: <span id="profileEmail"></span></p>
+<hr style="border-color:var(--line)">
+<p class="sectionnote">Your Friend Code</p>
+<div class="friendcode" id="myFriendCode">--------</div>
+<button class="secondary smallbtn" id="copyMyCode">Copy code</button>
+</div>
+
 <div id="privatePage" class="hidden">
-<h3>🔒 Private Chat</h3><p class="sectionnote">Share your Friend Code only with people you want to connect with. Accept a request before private messaging.</p>
-<div class="field"><label>Your Friend Code</label><div class="rowline"><span class="friendcode" id="privateMyCode">--------</span><button class="secondary smallbtn" id="copyPrivateCode">Copy</button></div></div>
-<div class="field"><label>Add friend using their code</label><div class="rowline"><input id="friendCodeInput" maxlength="8" placeholder="Enter 8-character code"><button id="sendRequestBtn">Send request</button></div><div class="msg" id="requestMsg"></div></div>
-<div class="field"><label>Friend requests</label><div class="list" id="incomingList"><span class="hint">No pending requests.</span></div></div>
-<div class="field"><label>Your friends</label><div class="private-layout"><div class="friend-list" id="friendsList"><span class="hint">No friends yet. Add someone using their code.</span></div><div><div id="privateChatEmpty" class="sectionnote">Choose an accepted friend to open your private chat.</div><div id="privateChatArea" class="hidden"><h3 id="chatFriendName">Private chat</h3><div class="chatbox" id="privateMessages" aria-live="polite"></div><form class="sendrow" id="privateForm"><input id="privateText" maxlength="500" placeholder="Write a private message..." required><button>Send</button></form><div class="msg" id="privateChatMsg"></div></div></div></div></div>
+<h3>🔒 Private Chat</h3>
+<p class="sectionnote">Connect with friends using your Friend Code.</p>
+<div class="field">
+<label>Your Friend Code</label>
+<div class="rowline">
+<span class="friendcode" id="privateMyCode">--------</span>
+<button class="secondary smallbtn" id="copyPrivateCode">Copy</button>
 </div>
-</main></div></section>
-<div class="footer">WAQAS BALOUCH • Built for mobile</div>
 </div>
+<div class="field">
+<label>Add friend using their code</label>
+<div class="rowline">
+<input id="friendCodeInput" maxlength="8" placeholder="Enter 8-character code">
+<button id="sendRequestBtn">Send request</button>
+</div>
+<div class="msg" id="requestMsg"></div>
+</div>
+<div class="field">
+<label>Friend requests</label>
+<div class="list" id="incomingList"></div>
+</div>
+<div class="field">
+<label>Your friends</label>
+<div class="private-layout">
+<div class="friend-list" id="friendsList"></div>
+<div>
+<div id="privateChatEmpty" class="sectionnote">Choose a friend to chat.</div>
+<div id="privateChatArea" class="hidden">
+<h3 id="chatFriendName">Private chat</h3>
+<div class="chatbox" id="privateMessages"></div>
+<form class="sendrow" id="privateForm">
+<input id="privateText" maxlength="500" placeholder="Write a private message..." required>
+<button>Send</button>
+</form>
+<div class="msg" id="privateChatMsg"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</section>
+<div class="footer">WAQAS BALOUCH • VERSION 1.2</div>
+  </div>
+
+  
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
 <script>
- const firebaseConfig={
- apiKey:"AIzaSyDBdkhEsXXNSf5xGq8CB8rOdwXBNjDRaFk",
- authDomain:"waqas-website.firebaseapp.com",
- databaseURL:"https://waqas-website-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId:"waqas-website",
- storageBucket:"waqas-website.firebasestorage.app",
- messagingSenderId:"882162880960",
- appId:"1:882162880960:web:ad7a91babdab5ec31b3825"
+const firebaseConfig={
+apiKey:"AIzaSyDBdkhEsXXNSf5xGq8CB8rOdwXBNjDRaFk",
+authDomain:"waqas-website.firebaseapp.com",
+databaseURL:"https://waqas-website-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId:"waqas-website",
+storageBucket:"waqas-website.firebasestorage.app",
+messagingSenderId:"882162880960",
+appId:"1:882162880960:web:ad7a91babdab5ec31b3825"
 };
+
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.database();
+
+const auth=firebase.auth();
+const db=firebase.database();
+const storage=firebase.storage();
+
 const $=id=>document.getElementById(id);
-let mode="login",currentUser=null,publicListener=null,privateListener=null,selectedFriend=null,friendRecords={},presenceConnectedRef=null;
 
-// Theme preference (stored locally on this device).
-function applyTheme(light){document.body.classList.toggle("light-mode",!!light);$("themeToggle").textContent=light?"Dark mode":"Light mode";}
-let lightTheme=localStorage.getItem("wb-theme")==="light";applyTheme(lightTheme);
-$("themeToggle").onclick=()=>{lightTheme=!lightTheme;localStorage.setItem("wb-theme",lightTheme?"light":"dark");applyTheme(lightTheme);};
-// Presence is written only to the signed-in user's own users/{uid} record.
-function startPresence(user){
- if(!user)return;
- const statusRef=db.ref("users/"+user.uid+"/presence");
- const connectedRef=db.ref(".info/connected");
- if(presenceConnectedRef)presenceConnectedRef.off();
- presenceConnectedRef=connectedRef;
- connectedRef.on("value",snap=>{
-  if(snap.val()!==true)return;
-  statusRef.onDisconnect().set({state:"offline",lastSeen:firebase.database.ServerValue.TIMESTAMP}).then(()=>statusRef.set({state:"online",lastSeen:firebase.database.ServerValue.TIMESTAMP})).catch(e=>console.warn("Presence:",e));
- });
- $("presencePill").textContent="● ONLINE";
+let mode="login";
+let currentUser=null;
+let publicListener=null;
+let privateListener=null;
+let selectedFriend=null;
+let friendRecords={};
+let presenceConnectedRef=null;
+let typingTimer=null;
+let typingListener=null;
+
+function message(id,text,error=false){
+$(id).textContent=text;
+$(id).classList.toggle("error",!!error);
 }
-function stopPresence(){if(presenceConnectedRef){presenceConnectedRef.off();presenceConnectedRef=null;}$("presencePill").textContent="PERSONAL SPACE";}
 
-function message(id,text,error=false){$(id).textContent=text;$(id).classList.toggle("error",!!error)}
-function safeText(v){return String(v||"").slice(0,500)}
 function friendlyError(e){
- const code=e&&e.code||"";
- const map={
- "auth/email-already-in-use":"This email already has an account. Please use Login.",
- "auth/invalid-credential":"Email or password is incorrect. Try Forgot Password if needed.",
- "auth/invalid-email":"Please enter a valid email address.",
- "auth/weak-password":"Choose a password with at least 6 characters.",
- "auth/user-not-found":"No account found with this email. Please Sign Up.",
- "auth/wrong-password":"Password is incorrect. Try Forgot Password.",
- "auth/too-many-requests":"Too many attempts. Please wait and try again.",
- "auth/network-request-failed":"Internet connection problem. Check your connection.",
- "PERMISSION_DENIED":"Database permission denied. Check Firebase Rules."
- };
- return map[code]||e.message||"Something went wrong. Please try again.";
+const code=e&&e.code||"";
+const map={
+"auth/email-already-in-use":"Email already registered. Please Login.",
+"auth/invalid-credential":"Email or password incorrect.",
+"auth/invalid-email":"Enter a valid email.",
+"auth/weak-password":"Password must be at least 6 characters.",
+"auth/user-not-found":"Account not found. Please Sign Up.",
+"auth/too-many-requests":"Too many attempts. Try again later.",
+"storage/unauthorized":"Storage permission denied. Check Storage Rules.",
+"PERMISSION_DENIED":"Database permission denied. Check Database Rules."
+};
+return map[code]||e.message||"Something went wrong.";
 }
-function setMode(next){mode=next;$("loginTab").classList.toggle("active",mode==="login");$("signupTab").classList.toggle("active",mode==="signup");$("loginTab").classList.toggle("secondary",mode!=="login");$("signupTab").classList.toggle("secondary",mode!=="signup");$("nameField").classList.toggle("hidden",mode!=="signup");$("name").required=mode==="signup";$("submitAuth").textContent=mode==="login"?"LOGIN":"CREATE ACCOUNT";message("authMsg","");}
-$("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();message("authMsg","Please wait...");$("submitAuth").disabled=true;
- const email=$("email").value.trim(),pass=$("password").value;
- try{
-  if(mode==="signup"){
-   const cred=await auth.createUserWithEmailAndPassword(email,pass);
-   const name=$("name").value.trim()||email.split("@")[0];
-   await cred.user.updateProfile({displayName:name});
-   await db.ref("users/"+cred.user.uid).set({name,email,createdAt:firebase.database.ServerValue.TIMESTAMP});
-  }else await auth.signInWithEmailAndPassword(email,pass);
- }catch(err){message("authMsg",friendlyError(err),true);}finally{$("submitAuth").disabled=false;}
+
+/* THEME */
+let lightTheme=localStorage.getItem("wb-theme")==="light";
+
+function applyTheme(light){
+document.body.classList.toggle("light-mode",!!light);
+$("themeToggle").textContent=light?"Dark mode":"Light mode";
+}
+
+applyTheme(lightTheme);
+
+$("themeToggle").onclick=()=>{
+lightTheme=!lightTheme;
+localStorage.setItem("wb-theme",lightTheme?"light":"dark");
+applyTheme(lightTheme);
+};
+
+/* AUTH TABS */
+function setMode(next){
+mode=next;
+$("loginTab").classList.toggle("active",mode==="login");
+$("signupTab").classList.toggle("active",mode==="signup");
+$("nameField").classList.toggle("hidden",mode!=="signup");
+$("name").required=mode==="signup";
+$("submitAuth").textContent=mode==="login"?"LOGIN":"CREATE ACCOUNT";
+message("authMsg","");
+}
+
+$("loginTab").onclick=()=>setMode("login");
+$("signupTab").onclick=()=>setMode("signup");
+
+$("authForm").onsubmit=async e=>{
+e.preventDefault();
+$("submitAuth").disabled=true;
+message("authMsg","Please wait...");
+
+const email=$("email").value.trim();
+const pass=$("password").value;
+
+try{
+if(mode==="signup"){
+const cred=await auth.createUserWithEmailAndPassword(email,pass);
+const name=$("name").value.trim()||email.split("@")[0];
+
+await cred.user.updateProfile({displayName:name});
+
+await db.ref("users/"+cred.user.uid).set({
+name,email,
+createdAt:firebase.database.ServerValue.TIMESTAMP
 });
-$("resetBtn").onclick=async()=>{const email=$("email").value.trim();if(!email){message("authMsg","Enter your email address first.",true);return;}try{await auth.sendPasswordResetEmail(email);message("authMsg","Password reset email sent. Check your inbox and spam folder.");}catch(e){message("authMsg",friendlyError(e),true);}};
+}else{
+await auth.signInWithEmailAndPassword(email,pass);
+}
+}catch(e){
+message("authMsg",friendlyError(e),true);
+}finally{
+$("submitAuth").disabled=false;
+}
+};
+
+$("resetBtn").onclick=async()=>{
+const email=$("email").value.trim();
+if(!email){
+message("authMsg","Enter your email first.",true);
+return;
+}
+try{
+await auth.sendPasswordResetEmail(email);
+message("authMsg","Password reset email sent.");
+}catch(e){
+message("authMsg",friendlyError(e),true);
+}
+};
+
 $("logoutBtn").onclick=()=>auth.signOut();
-function showPage(page){["public","profile","private"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="private"&&currentUser)loadPrivateArea();}
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function makeCode(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<8;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s;}
-async function ensureFriendCode(){
- const uid=currentUser.uid;
- const profileSnap=await db.ref("publicProfiles/"+uid).once("value");
- let code=profileSnap.child("friendCode").val();
- if(code){
-  const codeSnap=await db.ref("friendCodes/"+code).once("value");
-  if(codeSnap.child("uid").val()===uid){setCodeUI(code);return code;}
- }
- for(let i=0;i<8;i++){
-  const candidate=makeCode(),ref=db.ref("friendCodes/"+candidate);
-  const result=await ref.transaction(old=>old===null?{uid,name:currentUser.displayName||currentUser.email.split("@")[0]}:undefined);
-  if(result.committed){
-   await db.ref("publicProfiles/"+uid).set({name:currentUser.displayName||currentUser.email.split("@")[0],friendCode:candidate});
-   setCodeUI(candidate);return candidate;
-  }
- }
- throw new Error("Could not create a Friend Code. Please try again.");
-}
-function setCodeUI(code){$("myFriendCode").textContent=code;$("privateMyCode").textContent=code;}
-async function copyCode(){const code=$("privateMyCode").textContent;if(!code||code==="--------")return;try{await navigator.clipboard.writeText(code);message("requestMsg","Friend Code copied.");}catch(e){message("requestMsg","Your Friend Code is "+code);}}
-$("copyMyCode").onclick=copyCode;$("copyPrivateCode").onclick=copyCode;
-async function syncMyFriendships(){
- const uid=currentUser.uid;
- const [incoming,outgoing]=await Promise.all([db.ref("friendRequests/"+uid).once("value"),db.ref("outgoingRequests/"+uid).once("value")]);
- const tasks=[];
- incoming.forEach(s=>{if(s.child("status").val()==="accepted")tasks.push(db.ref("friendships/"+uid+"/"+s.key).set(true));});
- outgoing.forEach(s=>{if(s.child("status").val()==="accepted")tasks.push(db.ref("friendships/"+uid+"/"+s.key).set(true));});
- await Promise.all(tasks);
-}
-async function loadPrivateArea(){
- try{await ensureFriendCode();await syncMyFriendships();await loadRequestsAndFriends();}catch(e){message("requestMsg",friendlyError(e),true);}
-}
-async function sendFriendRequest(){
- const code=$("friendCodeInput").value.trim().toUpperCase();
- if(!/^[A-HJ-NP-Z2-9]{8}$/.test(code)){message("requestMsg","Enter a valid 8-character Friend Code.",true);return;}
- message("requestMsg","Checking Friend Code...");
- try{
-  const snap=await db.ref("friendCodes/"+code).once("value");
-  if(!snap.exists()){message("requestMsg","Friend Code not found. Check it and try again.",true);return;}
-  const target=snap.val(),toUid=target.uid,fromUid=currentUser.uid;
-  if(!toUid||toUid===fromUid){message("requestMsg","You cannot add your own code.",true);return;}
-  const existing=await db.ref("friendRequests/"+toUid+"/"+fromUid).once("value");
-  if(existing.exists()){message("requestMsg","A request already exists for this person.",true);return;}
-  const payload={status:"pending",fromUid,toUid,name:currentUser.displayName||currentUser.email.split("@")[0],email:currentUser.email};
-  await Promise.all([
-   db.ref("friendRequests/"+toUid+"/"+fromUid).set(payload),
-   db.ref("outgoingRequests/"+fromUid+"/"+toUid).set({status:"pending",toUid,fromUid})
-  ]);
-  $("friendCodeInput").value="";message("requestMsg","Friend request sent.");
- }catch(e){message("requestMsg",friendlyError(e),true);}
-}
-$("sendRequestBtn").onclick=sendFriendRequest;
-async function loadRequestsAndFriends(){
- const uid=currentUser.uid;
- const [incoming,outgoing,edges]=await Promise.all([
-  db.ref("friendRequests/"+uid).once("value"),
-  db.ref("outgoingRequests/"+uid).once("value"),
-  db.ref("friendships/"+uid).once("value")
- ]);
- const incomingBox=$("incomingList");incomingBox.innerHTML="";
- let pending=0;
- incoming.forEach(s=>{
-  const r=s.val()||{};if(r.status!=="pending")return;pending++;
-  const item=document.createElement("div");item.className="item";
-  const info=document.createElement("div");info.textContent=r.name||"A member";const small=document.createElement("small");small.textContent="Friend request";info.appendChild(small);
-  const actions=document.createElement("div");actions.className="rowline";
-  const accept=document.createElement("button");accept.className="smallbtn";accept.textContent="Accept";accept.onclick=()=>respondRequest(s.key,true);
-  const decline=document.createElement("button");decline.className="danger smallbtn";decline.textContent="Decline";decline.onclick=()=>respondRequest(s.key,false);
-  actions.append(accept,decline);item.append(info,actions);incomingBox.appendChild(item);
- });
- if(!pending)incomingBox.innerHTML='<span class="hint">No pending requests.</span>';
- friendRecords={};
- edges.forEach(s=>{if(s.val()===true)friendRecords[s.key]={uid:s.key};});
- const friendsBox=$("friendsList");friendsBox.innerHTML="";
- const friendIds=Object.keys(friendRecords);
- if(!friendIds.length){friendsBox.innerHTML='<span class="hint">No accepted friends yet.</span>';return;}
- for(const friendUid of friendIds){
-  let label="Friend";
-  const req1=await db.ref("friendRequests/"+uid+"/"+friendUid).once("value");
-  const req2=await db.ref("outgoingRequests/"+uid+"/"+friendUid).once("value");
-  label=req1.child("name").val()||req2.child("name").val()||"Friend";
-  friendRecords[friendUid].name=label;
-  const btn=document.createElement("button");btn.className="friend-btn"+(selectedFriend===friendUid?" active":"");btn.textContent=label;btn.onclick=()=>openPrivateChat(friendUid,label);friendsBox.appendChild(btn);
- }
- if(selectedFriend&&!friendRecords[selectedFriend])closePrivateChat();
-}
-async function respondRequest(fromUid,accepted){
- const uid=currentUser.uid;
- try{
-  const ref=db.ref("friendRequests/"+uid+"/"+fromUid);
-  const snap=await ref.once("value");if(!snap.exists())throw new Error("Request not found.");
-  const data=snap.val();data.status=accepted?"accepted":"declined";
-  await ref.set(data);
-  const outRef=db.ref("outgoingRequests/"+fromUid+"/"+uid);
-  const outSnap=await outRef.once("value");
-  if(outSnap.exists())await outRef.update({status:accepted?"accepted":"declined"});
-  if(accepted)await db.ref("friendships/"+uid+"/"+fromUid).set(true);
-  message("requestMsg",accepted?"Friend request accepted.":"Request declined.");
-  await syncMyFriendships();await loadRequestsAndFriends();
- }catch(e){message("requestMsg",friendlyError(e),true);}
-}
-function pairPath(a,b){return a<b?[a,b]:[b,a];}
-async function openPrivateChat(friendUid,name){
- selectedFriend=friendUid;$("privateChatEmpty").classList.add("hidden");$("privateChatArea").classList.remove("hidden");$("chatFriendName").textContent=name;
- document.querySelectorAll(".friend-btn").forEach(b=>b.classList.toggle("active",b.textContent===name));
- if(privateListener){const [a,b]=pairPath(currentUser.uid,selectedFriend);db.ref("privateMessages/"+a+"/"+b).off("value",privateListener);privateListener=null;}
- const [a,b]=pairPath(currentUser.uid,friendUid),ref=db.ref("privateMessages/"+a+"/"+b).limitToLast(100);
- privateListener=snap=>{
-  const box=$("privateMessages");box.innerHTML="";
-  snap.forEach(child=>{const m=child.val()||{};const el=document.createElement("div");el.className="bubble"+(m.senderId===currentUser.uid?" mine":"");const who=document.createElement("small");who.textContent=m.senderId===currentUser.uid?"You":name;const body=document.createElement("div");body.textContent=m.text||"";el.append(who,body);box.appendChild(el);});
-  box.scrollTop=box.scrollHeight;
- };
- ref.on("value",privateListener,e=>message("privateChatMsg",friendlyError(e),true));
-}
-function closePrivateChat(){selectedFriend=null;$("privateChatArea").classList.add("hidden");$("privateChatEmpty").classList.remove("hidden");}
-$("privateForm").onsubmit=async e=>{
- e.preventDefault();const text=$("privateText").value.trim();if(!text||!currentUser||!selectedFriend)return;
- const [a,b]=pairPath(currentUser.uid,selectedFriend);
- try{
-  await db.ref("privateMessages/"+a+"/"+b).push({senderId:currentUser.uid,receiverId:selectedFriend,text,createdAt:firebase.database.ServerValue.TIMESTAMP});
-  $("privateText").value="";message("privateChatMsg","");
- }catch(err){message("privateChatMsg",friendlyError(err),true);}
-};
-function startPublicChat(){
- const ref=db.ref("publicMessages").limitToLast(80);
- if(publicListener)ref.off("value",publicListener);
- publicListener=snap=>{const box=$("publicMessages");box.innerHTML="";snap.forEach(child=>{const m=child.val()||{};const el=document.createElement("div");el.className="bubble"+(m.uid===currentUser.uid?" mine":"");const who=document.createElement("small");who.textContent=(m.name||"Member")+" • "+(m.email||"");const body=document.createElement("div");body.textContent=m.text||"";el.append(who,body);box.appendChild(el);});box.scrollTop=box.scrollHeight;};
- ref.on("value",publicListener,err=>message("publicMsg",friendlyError(err),true));
-}
-$("publicForm").onsubmit=async e=>{e.preventDefault();const text=$("publicText").value.trim();if(!text||!currentUser)return;message("publicMsg","Sending...");try{await db.ref("publicMessages").push({uid:currentUser.uid,name:currentUser.displayName||currentUser.email.split("@")[0],email:currentUser.email,text,createdAt:firebase.database.ServerValue.TIMESTAMP});$("publicText").value="";message("publicMsg","");}catch(err){message("publicMsg",friendlyError(err),true);}};
-$("saveProfile").onclick=async()=>{
- if(!currentUser)return;const name=$("profileName").value.trim();if(!name){message("profileMsg","Please enter a name.",true);return;}
- try{await currentUser.updateProfile({displayName:name});await db.ref("users/"+currentUser.uid).update({name,email:currentUser.email});await db.ref("publicProfiles/"+currentUser.uid).update({name});$("displayName").textContent=name;$("avatar").textContent=name[0].toUpperCase();message("profileMsg","Profile updated.");}
- catch(e){message("profileMsg",friendlyError(e),true);}
-};
-auth.onAuthStateChanged(async user=>{
- currentUser=user;$("authView").classList.toggle("hidden",!!user);$("appView").classList.toggle("hidden",!user);
- if(!user){
-  stopPresence();
-  if(publicListener){db.ref("publicMessages").off("value",publicListener);publicListener=null;}
-  if(privateListener){privateListener=null;}selectedFriend=null;return;
- }
- startPresence(user);
- const name=user.displayName||user.email.split("@")[0];$("displayName").textContent=name;$("displayEmail").textContent=user.email;$("avatar").textContent=name.charAt(0).toUpperCase();$("profileName").value=name;$("profileEmail").textContent=user.email;
- showPage("public");startPublicChat();
- try{await ensureFriendCode();}catch(e){console.warn(e);}
+
+/* NAVIGATION */
+function showPage(page){
+["public","profile","private"].forEach(p=>{
+$(p+"Page").classList.toggle("hidden",p!==page);
 });
+
+document.querySelectorAll("[data-page]").forEach(b=>{
+b.classList.toggle("active",b.dataset.page===page);
+});
+
+if(page==="private"&&currentUser){
+loadPrivateArea();
+}
+}
+
+document.querySelectorAll("[data-page]").forEach(b=>{
+b.onclick=()=>showPage(b.dataset.page);
+});
+
+/* ONLINE PRESENCE AND LAST SEEN */
+function startPresence(user){
+if(!user)return;
+
+const statusRef=db.ref("users/"+user.uid+"/presence");
+const connectedRef=db.ref(".info/connected");
+
+if(presenceConnectedRef)presenceConnectedRef.off();
+
+presenceConnectedRef=connectedRef;
+
+connectedRef.on("value",snap=>{
+if(snap.val()!==true)return;
+
+statusRef.onDisconnect().set({
+state:"offline",
+lastSeen:firebase.database.ServerValue.TIMESTAMP
+}).then(()=>{
+return statusRef.set({
+state:"online",
+lastSeen:firebase.database.ServerValue.TIMESTAMP
+});
+}).catch(e=>console.warn(e));
+});
+
+$("presencePill").textContent="● ONLINE";
+}
+
+function stopPresence(){
+if(presenceConnectedRef){
+presenceConnectedRef.off();
+presenceConnectedRef=null;
+}
+$("presencePill").textContent="PERSONAL SPACE";
+}
+
+/* PROFILE PICTURE */
+function setProfilePhoto(url){
+if(!url)return;
+
+$("avatar").innerHTML="";
+$("profileAvatar").innerHTML="";
+
+const img=document.createElement("img");
+img.src=url;
+img.alt="Profile picture";
+
+const img2=img.cloneNode();
+$("avatar").appendChild(img);
+$("profileAvatar").appendChild(img2);
+}
+
+$("uploadPhoto").onclick=async()=>{
+if(!currentUser)return;
+
+const file=$("photoFile").files[0];
+
+if(!file){
+message("photoMsg","Please select a picture.",true);
+return;
+}
+
+if(!file.type.startsWith("image/")){
+message("photoMsg","Please select an image.",true);
+return;
+}
+
+if(file.size>2*1024*1024){
+message("photoMsg","Image must be smaller than 2 MB.",true);
+return;
+}
+
+$("uploadPhoto").disabled=true;
+message("photoMsg","Uploading picture...");
+
+try{
+const ref=storage.ref("profilePictures/"+currentUser.uid+"/profile.jpg");
+
+await ref.put(file,{
+contentType:file.type
+});
+
+const url=await ref.getDownloadURL();
+
+await db.ref("users/"+currentUser.uid).update({
+photoURL:url
+});
+
+await db.ref("publicProfiles/"+currentUser.uid).update({
+photoURL:url
+});
+
+setProfilePhoto(url);
+message("photoMsg","Profile picture updated successfully.");
+
+}catch(e){
+message("photoMsg",friendlyError(e),true);
+}finally{
+$("uploadPhoto").disabled=false;
+}
+};
+
+/* PROFILE SAVE */
+$("saveProfile").onclick=async()=>{
+if(!currentUser)return;
+
+const name=$("profileName").value.trim();
+
+if(!name){
+message("profileMsg","Enter your name.",true);
+return;
+}
+
+try{
+await currentUser.updateProfile({displayName:name});
+
+await db.ref("users/"+currentUser.uid).update({
+name,email:currentUser.email
+});
+
+await db.ref("publicProfiles/"+currentUser.uid).update({
+name
+});
+
+$("displayName").textContent=name;
+$("avatar").textContent=name[0].toUpperCase();
+
+message("profileMsg","Profile updated successfully.");
+}catch(e){
+message("profileMsg",friendlyError(e),true);
+}
+};
+
+/* FRIEND CODE */
+function makeCode(){
+const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+let code="";
+for(let i=0;i<8;i++){
+code+=chars[Math.floor(Math.random()*chars.length)];
+}
+return code;
+}
+
+function setCodeUI(code){
+$("myFriendCode").textContent=code;
+$("privateMyCode").textContent=code;
+}
+
+async function ensureFriendCode(){
+const uid=currentUser.uid;
+
+const snap=await db.ref("publicProfiles/"+uid).once("value");
+let code=snap.child("friendCode").val();
+
+if(code){
+const check=await db.ref("friendCodes/"+code).once("value");
+if(check.child("uid").val()===uid){
+setCodeUI(code);
+return code;
+}
+}
+
+for(let i=0;i<8;i++){
+const candidate=makeCode();
+
+const result=await db.ref("friendCodes/"+candidate).transaction(old=>{
+return old===null?{
+uid,
+name:currentUser.displayName||currentUser.email.split("@")[0]
+}:undefined;
+});
+
+if(result.committed){
+await db.ref("publicProfiles/"+uid).update({
+name:currentUser.displayName||currentUser.email.split("@")[0],
+friendCode:candidate
+});
+setCodeUI(candidate);
+return candidate;
+}
+}
+
+throw new Error("Could not create Friend Code.");
+}
+
+async function copyCode(){
+const code=$("privateMyCode").textContent;
+
+if(!code||code==="--------")return;
+
+try{
+await navigator.clipboard.writeText(code);
+message("requestMsg","Friend Code copied.");
+}catch(e){
+message("requestMsg","Your Friend Code: "+code);
+}
+}
+
+$("copyMyCode").onclick=copyCode;
+$("copyPrivateCode").onclick=copyCode;
+</script>
+
+/* FRIEND REQUESTS */
+async function syncMyFriendships(){
+const uid=currentUser.uid;
+const [incoming,outgoing]=await Promise.all([
+db.ref("friendRequests/"+uid).once("value"),
+db.ref("outgoingRequests/"+uid).once("value")
+]);
+
+const tasks=[];
+
+incoming.forEach(s=>{
+if(s.child("status").val()==="accepted")
+tasks.push(db.ref("friendships/"+uid+"/"+s.key).set(true));
+});
+
+outgoing.forEach(s=>{
+if(s.child("status").val()==="accepted")
+tasks.push(db.ref("friendships/"+uid+"/"+s.key).set(true));
+});
+
+await Promise.all(tasks);
+}
+
+async function loadPrivateArea(){
+try{
+await ensureFriendCode();
+await syncMyFriendships();
+await loadRequestsAndFriends();
+}catch(e){
+message("requestMsg",friendlyError(e),true);
+}
+}
+
+async function sendFriendRequest(){
+const code=$("friendCodeInput").value.trim().toUpperCase();
+
+if(!/^[A-HJ-NP-Z2-9]{8}$/.test(code)){
+message("requestMsg","Enter a valid 8-character code.",true);
+return;
+}
+
+try{
+const snap=await db.ref("friendCodes/"+code).once("value");
+
+if(!snap.exists()){
+message("requestMsg","Friend Code not found.",true);
+return;
+}
+
+const target=snap.val();
+const toUid=target.uid;
+const fromUid=currentUser.uid;
+
+if(!toUid||toUid===fromUid){
+message("requestMsg","You cannot add yourself.",true);
+return;
+}
+
+const existing=await db.ref("friendRequests/"+toUid+"/"+fromUid).once("value");
+
+if(existing.exists()){
+message("requestMsg","Request already exists.",true);
+return;
+}
+
+const payload={
+status:"pending",
+fromUid,toUid,
+name:currentUser.displayName||"Member",
+email:currentUser.email
+};
+
+await Promise.all([
+db.ref("friendRequests/"+toUid+"/"+fromUid).set(payload),
+db.ref("outgoingRequests/"+fromUid+"/"+toUid).set({
+status:"pending",toUid,fromUid,
+name:target.name||"Friend"
+})
+]);
+
+$("friendCodeInput").value="";
+message("requestMsg","Friend request sent!");
+
+}catch(e){
+message("requestMsg",friendlyError(e),true);
+}
+}
+
+$("sendRequestBtn").onclick=sendFriendRequest;
+
+async function loadRequestsAndFriends(){
+const uid=currentUser.uid;
+
+const [incoming,edges]=await Promise.all([
+db.ref("friendRequests/"+uid).once("value"),
+db.ref("friendships/"+uid).once("value")
+]);
+
+const box=$("incomingList");
+box.innerHTML="";
+let pending=0;
+
+incoming.forEach(s=>{
+const r=s.val()||{};
+if(r.status!=="pending")return;
+
+pending++;
+
+const item=document.createElement("div");
+item.className="item";
+
+const info=document.createElement("span");
+info.textContent=r.name||"Member";
+
+const accept=document.createElement("button");
+accept.className="smallbtn";
+accept.textContent="Accept";
+accept.onclick=()=>respondRequest(s.key,true);
+
+const decline=document.createElement("button");
+decline.className="danger smallbtn";
+decline.textContent="Decline";
+decline.onclick=()=>respondRequest(s.key,false);
+
+item.append(info,accept,decline);
+box.appendChild(item);
+});
+
+if(!pending)box.textContent="No pending requests.";
+
+friendRecords={};
+
+edges.forEach(s=>{
+if(s.val()===true)friendRecords[s.key]={uid:s.key};
+});
+
+const friendsBox=$("friendsList");
+friendsBox.innerHTML="";
+
+for(const friendUid of Object.keys(friendRecords)){
+const req1=await db.ref("friendRequests/"+uid+"/"+friendUid).once("value");
+const req2=await db.ref("outgoingRequests/"+uid+"/"+friendUid).once("value");
+
+const name=req1.child("name").val()||
+req2.child("name").val()||"Friend";
+
+friendRecords[friendUid].name=name;
+
+const btn=document.createElement("button");
+btn.className="friend-btn";
+btn.textContent=name;
+btn.onclick=()=>openPrivateChat(friendUid,name);
+
+friendsBox.appendChild(btn);
+}
+
+if(!Object.keys(friendRecords).length){
+friendsBox.textContent="No accepted friends yet.";
+}
+}
+
+async function respondRequest(fromUid,accepted){
+const uid=currentUser.uid;
+
+try{
+const ref=db.ref("friendRequests/"+uid+"/"+fromUid);
+const snap=await ref.once("value");
+
+if(!snap.exists())return;
+
+await ref.update({
+status:accepted?"accepted":"declined"
+});
+
+await db.ref("outgoingRequests/"+fromUid+"/"+uid).update({
+status:accepted?"accepted":"declined"
+});
+
+if(accepted){
+await db.ref("friendships/"+uid+"/"+fromUid).set(true);
+}
+
+await syncMyFriendships();
+await loadRequestsAndFriends();
+
+message("requestMsg",accepted?"Friend accepted!":"Request declined.");
+}catch(e){
+message("requestMsg",friendlyError(e),true);
+}
+}
+
+/* PRIVATE CHAT */
+function pairPath(a,b){
+return a<b?[a,b]:[b,a];
+}
+
+function closePrivateChat(){
+if(privateListener&&selectedFriend){
+const [a,b]=pairPath(currentUser.uid,selectedFriend);
+db.ref("privateMessages/"+a+"/"+b).off("value",privateListener);
+}
+if(typingListener&&selectedFriend){
+const [a,b]=pairPath(currentUser.uid,selectedFriend);
+db.ref("typing/"+a+"/"+b).off("value",typingListener);
+}
+selectedFriend=null;
+privateListener=null;
+typingListener=null;
+$("privateChatArea").classList.add("hidden");
+$("privateChatEmpty").classList.remove("hidden");
+}
+
+async function openPrivateChat(friendUid,name){
+if(selectedFriend)closePrivateChat();
+
+selectedFriend=friendUid;
+
+$("privateChatEmpty").classList.add("hidden");
+$("privateChatArea").classList.remove("hidden");
+$("chatFriendName").textContent=name;
+
+const [a,b]=pairPath(currentUser.uid,friendUid);
+const base="privateMessages/"+a+"/"+b;
+const ref=db.ref(base).limitToLast(100);
+
+privateListener=snap=>{
+const box=$("privateMessages");
+box.innerHTML="";
+
+snap.forEach(child=>{
+const m=child.val()||{};
+const mine=m.senderId===currentUser.uid;
+
+const el=document.createElement("div");
+el.className="bubble"+(mine?" mine":"");
+
+const who=document.createElement("small");
+who.textContent=mine?"You":name;
+
+const body=document.createElement("div");
+body.textContent=m.text||"";
+
+const tools=document.createElement("div");
+tools.className="rowline";
+
+if(mine){
+const seen=document.createElement("small");
+seen.textContent=m.seen?"✓✓ Seen":"✓ Sent";
+tools.appendChild(seen);
+
+const del=document.createElement("button");
+del.className="danger smallbtn";
+del.textContent="Delete";
+del.onclick=()=>deletePrivateMessage(child.key);
+tools.appendChild(del);
+}
+
+el.append(who,body,tools);
+box.appendChild(el);
+
+if(!mine&&!m.seen){
+db.ref(base+"/"+child.key+"/seen").set(true).catch(()=>{});
+}
+});
+
+box.scrollTop=box.scrollHeight;
+};
+
+ref.on("value",privateListener,e=>{
+message("privateChatMsg",friendlyError(e),true);
+});
+
+/* TYPING STATUS */
+typingListener=snap=>{
+const typing=snap.val()||{};
+let active=false;
+
+Object.keys(typing).forEach(uid=>{
+if(uid!==currentUser.uid&&typing[uid]===true)active=true;
+});
+
+message("privateChatMsg",active?"Friend is typing...":"");
+};
+
+db.ref("typing/"+a+"/"+b).on("value",typingListener);
+}
+
+async function deletePrivateMessage(key){
+if(!selectedFriend)return;
+
+const [a,b]=pairPath(currentUser.uid,selectedFriend);
+
+try{
+const ref=db.ref("privateMessages/"+a+"/"+b+"/"+key);
+const snap=await ref.once("value");
+
+if(snap.child("senderId").val()!==currentUser.uid){
+message("privateChatMsg","You can only delete your own messages.",true);
+return;
+}
+
+await ref.remove();
+}catch(e){
+message("privateChatMsg",friendlyError(e),true);
+}
+}
+
+/* PRIVATE SEND + TYPING */
+$("privateText").addEventListener("input",()=>{
+if(!selectedFriend)return;
+
+const [a,b]=pairPath(currentUser.uid,selectedFriend);
+const ref=db.ref("typing/"+a+"/"+b+"/"+currentUser.uid);
+
+ref.set(true).catch(()=>{});
+
+clearTimeout(typingTimer);
+
+typingTimer=setTimeout(()=>{
+ref.remove().catch(()=>{});
+},1500);
+});
+
+$("privateForm").onsubmit=async e=>{
+e.preventDefault();
+
+const text=$("privateText").value.trim();
+if(!text||!selectedFriend)return;
+
+const friend=selectedFriend;
+const [a,b]=pairPath(currentUser.uid,friend);
+
+try{
+await db.ref("privateMessages/"+a+"/"+b).push({
+senderId:currentUser.uid,
+receiverId:friend,
+text,
+seen:false,
+createdAt:firebase.database.ServerValue.TIMESTAMP
+});
+
+$("privateText").value="";
+db.ref("typing/"+a+"/"+b+"/"+currentUser.uid).remove();
+message("privateChatMsg","Message sent.");
+}catch(e){
+message("privateChatMsg",friendlyError(e),true);
+}
+};
+
+/* PUBLIC CHAT */
+function startPublicChat(){
+const ref=db.ref("publicMessages").limitToLast(80);
+
+if(publicListener)ref.off("value",publicListener);
+
+publicListener=snap=>{
+const box=$("publicMessages");
+box.innerHTML="";
+
+snap.forEach(child=>{
+const m=child.val()||{};
+
+const el=document.createElement("div");
+el.className="bubble"+(m.uid===currentUser.uid?" mine":"");
+
+const who=document.createElement("small");
+who.textContent=(m.name||"Member");
+
+const body=document.createElement("div");
+body.textContent=m.text||"";
+
+el.append(who,body);
+
+if(m.uid===currentUser.uid){
+const del=document.createElement("button");
+del.className="danger smallbtn";
+del.textContent="Delete";
+del.onclick=async()=>{
+try{
+await db.ref("publicMessages/"+child.key).remove();
+}catch(e){
+message("publicMsg",friendlyError(e),true);
+}
+};
+el.appendChild(del);
+}
+
+box.appendChild(el);
+});
+
+box.scrollTop=box.scrollHeight;
+};
+
+ref.on("value",publicListener,e=>{
+message("publicMsg",friendlyError(e),true);
+});
+}
+
+$("publicForm").onsubmit=async e=>{
+e.preventDefault();
+
+const text=$("publicText").value.trim();
+if(!text||!currentUser)return;
+
+try{
+await db.ref("publicMessages").push({
+uid:currentUser.uid,
+name:currentUser.displayName||"Member",
+text,
+createdAt:firebase.database.ServerValue.TIMESTAMP
+});
+
+$("publicText").value="";
+message("publicMsg","");
+}catch(e){
+message("publicMsg",friendlyError(e),true);
+}
+};
+
+/* AUTH STATE */
+auth.onAuthStateChanged(async user=>{
+currentUser=user;
+
+$("authView").classList.toggle("hidden",!!user);
+$("appView").classList.toggle("hidden",!user);
+
+if(!user){
+stopPresence();
+
+if(publicListener){
+db.ref("publicMessages").off("value",publicListener);
+publicListener=null;
+}
+
+if(selectedFriend)closePrivateChat();
+
+return;
+}
+
+startPresence(user);
+
+const name=user.displayName||user.email.split("@")[0];
+
+$("displayName").textContent=name;
+$("displayEmail").textContent=user.email;
+$("avatar").textContent=name.charAt(0).toUpperCase();
+$("profileName").value=name;
+$("profileEmail").textContent=user.email;
+
+const profileSnap=await db.ref("users/"+user.uid).once("value");
+const photo=profileSnap.child("photoURL").val();
+
+if(photo)setProfilePhoto(photo);
+
+showPage("public");
+startPublicChat();
+
+try{
+await ensureFriendCode();
+}catch(e){
+console.warn(e);
+}
+});
+
 setMode("login");
 </script>
 </body>
