@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071326">
-<title>WAQAS BALOUCH | Version 1.2</title>
+<meta name="theme-color" content="#071A1A">
+<meta name="description" content="WAQAS BALOUCH — Connect, Chat and Share">
+<title>WAQAS BALOUCH | Version 2.0</title>
 <style>
-:root{--bg:#071326;--panel:#101f36;--panel2:#142943;--line:#263e5c;--blue:#39a7ff;--cyan:#60e0f4;--text:#edf6ff;--muted:#9eb2ca;--danger:#ff7185;--ok:#59d6a2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#102c50,#071326 55%);color:var(--text);font:16px Arial,sans-serif;min-height:100vh}
+:root{--bg:#071A1A;--panel:#0D2422;--panel2:#12312E;--line:#24504C;--blue:#0D9488;--cyan:#5EEAD4;--text:#F0FFFC;--muted:#9BC9C3;--danger:#FB7185;--ok:#5EEAD4;--shadow:0 18px 45px #0006}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#12413B,#071A1A 54%);color:var(--text);font:16px Arial,sans-serif;min-height:100vh;transition:background .25s,color .25s}
 .wrap{width:min(960px,100%);margin:auto;padding:18px}.brand{text-align:center;padding:22px 8px}.logo{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#031425;font-weight:900;font-size:21px;margin:auto auto 10px}.brand h1{font-size:25px;letter-spacing:2px;margin:4px}.brand p{color:var(--muted);font-size:12px;letter-spacing:2px}
-.panel{background:rgba(16,31,54,.96);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 16px 40px #0003}.hidden{display:none!important}h2,h3{margin:0 0 14px}label{display:block;color:var(--muted);font-size:14px;margin:12px 0 7px}input,textarea,select{width:100%;background:#09172a;color:var(--text);border:1px solid #29415f;border-radius:13px;padding:14px;font-size:16px;outline:none}input:focus,textarea:focus{border-color:var(--blue)}button{border:0;border-radius:13px;padding:13px 16px;background:linear-gradient(100deg,var(--blue),var(--cyan));color:#031425;font-size:15px;font-weight:800;cursor:pointer}button.secondary{background:#1a2d48;color:var(--text);border:1px solid var(--line)}button.danger{background:#542638;color:#ffe8ed}button:disabled{opacity:.5}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}.tabs,.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button,.nav button{flex:1}.nav button.active{outline:2px solid var(--cyan)}.muted{color:var(--muted)}.msg{min-height:22px;color:var(--cyan);font-size:14px;margin:10px 0}.error{color:var(--danger)}.chatbox{height:320px;overflow:auto;background:#081629;border:1px solid var(--line);border-radius:15px;padding:12px;margin:12px 0}.bubble{max-width:85%;padding:10px 12px;border-radius:14px;background:#1a304b;margin:8px 0;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:#164d71}.bubble small{display:block;color:#b5c8dc;font-size:11px;margin-bottom:5px}.sendrow{display:flex;gap:8px}.sendrow input{flex:1;min-width:0}.item{padding:12px;border:1px solid var(--line);border-radius:13px;margin:8px 0;background:#0b1a2e}.item .row{align-items:center}.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#203b5c;display:grid;place-items:center;font-size:24px;color:var(--cyan);overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:var(--muted)}.footer{text-align:center;color:#7187a2;font-size:12px;padding:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.wrap{padding:12px}.panel{padding:16px}.grid{grid-template-columns:1fr}.chatbox{height:290px}.brand h1{font-size:22px}}
+.panel{background:rgba(13,36,34,.96);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:var(--shadow);backdrop-filter:blur(12px)}.hidden{display:none!important}h2,h3{margin:0 0 14px}label{display:block;color:var(--muted);font-size:14px;margin:12px 0 7px}input,textarea{width:100%;background:#081D1B;color:var(--text);border:1px solid #24504C;border-radius:13px;padding:14px;font-size:16px;outline:none}input:focus,textarea:focus{border-color:var(--cyan)}button{border:0;border-radius:13px;padding:13px 16px;background:linear-gradient(110deg,#0D9488,#5EEAD4);color:#031A18;box-shadow:0 7px 18px #0D948833;font-size:15px;font-weight:800;cursor:pointer}button.secondary{background:#14332F;color:var(--text);border:1px solid var(--line)}button.danger{background:#542638;color:#ffe8ed}button:disabled{opacity:.5}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}.tabs,.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button,.nav button{flex:1}.nav button.active{outline:2px solid var(--cyan)}.muted{color:var(--muted)}.msg{min-height:22px;color:var(--cyan);font-size:14px;margin:10px 0}.error{color:var(--danger)}.chatbox{height:320px;overflow:auto;background:#071C1A;border:1px solid var(--line);border-radius:15px;padding:12px;margin:12px 0}.bubble{max-width:85%;padding:10px 12px;border-radius:14px;background:#14332F;margin:8px 0;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:#0D5D55}.bubble small{display:block;color:#b5c8dc;font-size:11px;margin-bottom:5px}.sendrow{display:flex;gap:8px}.sendrow input{flex:1;min-width:0}.item{padding:12px;border:1px solid var(--line);border-radius:13px;margin:8px 0;background:#0B211F}.item .row{align-items:center}.avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;object-fit:cover;background:#17413B;display:grid;place-items:center;font-size:24px;color:var(--cyan);overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.miniAvatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;background:#17413B;display:inline-grid;place-items:center;color:var(--cyan);overflow:hidden}.miniAvatar img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:var(--muted)}.footer{text-align:center;color:#6D9992;font-size:12px;padding:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.wrap{padding:12px}.panel{padding:16px}.grid{grid-template-columns:1fr}.chatbox{height:290px}.brand h1{font-size:22px}}
+ top-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 18px}.top-actions button{padding:10px 13px}.brand .logo{background:linear-gradient(135deg,#0D9488,#5EEAD4);box-shadow:0 0 28px #2DD4BF44}.brand h1{letter-spacing:3px;text-shadow:0 0 22px #2DD4BF22}.nav button{min-width:110px}.nav button.active{background:linear-gradient(110deg,#0D9488,#5EEAD4);color:#031A18;outline:2px solid #5EEAD455}.pill{display:inline-block;border:1px solid var(--line);background:#12312E;border-radius:999px;padding:5px 10px;color:var(--cyan);font-size:12px}.timestamp{display:block;color:#8EBAB3;font-size:10px;margin-top:6px}.emoji-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.emoji-row button{padding:7px 9px;font-size:18px;background:#14332F;color:#E8FFFA;border:1px solid var(--line)}.search-results{max-height:330px;overflow:auto}.badge-count{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:20px;background:#FB7185;color:#fff;font-size:11px;margin-left:4px;padding:0 5px}.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5EEAD4;margin-right:5px}.status-off{background:#718781}.light-mode{--bg:#E9F7F4;--panel:#FFFFFF;--panel2:#F1FBF9;--line:#B9DED6;--text:#102B27;--muted:#53736C;--shadow:0 12px 30px #16483B16;background:linear-gradient(140deg,#E9F7F4,#D8F0E9);color:var(--text)}.light-mode .panel{background:rgba(255,255,255,.94)}.light-mode input,.light-mode textarea{background:#F5FCFA;color:#102B27;border-color:#B9DED6}.light-mode .chatbox{background:#F4FBF9}.light-mode .bubble{background:#DCEFEA;color:#102B27}.light-mode .bubble.mine{background:#B9E9DF}.light-mode .item,.light-mode .emoji-row button,.light-mode button.secondary{background:#F0FAF7;color:#102B27}.light-mode .pill{background:#E6F7F2}.light-mode .nav button.active{color:#031A18}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:13px;border:1px solid var(--line);border-radius:14px;background:#102C29}.stat strong{display:block;font-size:22px;color:var(--cyan)}.stat span{font-size:12px;color:var(--muted)}@media(max-width:600px){.feature-grid{grid-template-columns:1fr}.top-actions button{flex:1}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="brand"><div class="logo">WB</div><h1>WAQAS BALOUCH</h1><p>CONNECT • CHAT • SHARE</p></header>
+ <div class="wrap">
+<header class="brand"><div class="logo">WB</div><h1>WAQAS BALOUCH</h1><p>CONNECT • CHAT • SHARE</p><div class="top-actions"><button class="secondary" id="themeBtn" type="button">☀️ Light Mode</button><button class="secondary" id="notifyBtn" type="button">🔔 Enable Notifications</button></div></header>
 <section id="authPanel" class="panel">
 <h2 id="authTitle">Welcome Back</h2>
 <div class="tabs"><button id="loginTab">LOGIN</button><button class="secondary" id="signupTab">SIGN UP</button></div>
@@ -28,60 +30,40 @@
 <div id="authMsg" class="msg" role="status"></div>
 <p class="small">Your account is secured by Firebase Authentication.</p>
 </section>
-
 <main id="appPanel" class="hidden">
 <div class="panel">
 <div class="row"><div><strong id="welcomeName">Welcome</strong><div class="small" id="accountEmail"></div></div><button class="secondary" id="logoutBtn">LOG OUT</button></div>
 <div class="nav">
-<button class="active" data-page="publicPage">Public Chat</button>
-<button class="secondary" data-page="profilePage">My Profile</button>
-<button class="secondary" data-page="friendsPage">Friends</button>
-<button class="secondary" data-page="privatePage">Private Chat</button>
+<button class="active" data-page="publicPage">Public Chat</button><button class="secondary" data-page="profilePage">My Profile</button><button class="secondary" data-page="friendsPage">Friends <span id="requestBadge" class="badge-count hidden">0</span></button><button class="secondary" data-page="privatePage">Private Chat</button><button class="secondary" data-page="searchPage">Search</button><button class="secondary hidden" id="adminNav" data-page="adminPage">Admin</button>
+</div><div id="globalMsg" class="msg"></div>
 </div>
-<div id="globalMsg" class="msg"></div>
-</div>
-
-<section id="publicPage" class="panel page">
-<h2>Public Chat</h2><div id="publicChat" class="chatbox"></div>
-<form id="publicForm" class="sendrow"><input id="publicText" maxlength="500" placeholder="Write a message..." required><button>Send</button></form>
-</section>
-
+<section id="publicPage" class="panel page"><h2>Public Chat</h2><input id="publicSearch" placeholder="Search loaded messages..." aria-label="Search public messages"><div id="publicChat" class="chatbox"></div><div class="emoji-row" id="publicEmoji"><button type="button">😀</button><button type="button">😂</button><button type="button">❤️</button><button type="button">👍</button><button type="button">✨</button><button type="button">🥳</button></div><form id="publicForm" class="sendrow"><input id="publicText" maxlength="500" placeholder="Write a message..." required><button>Send</button></form></section>
 <section id="profilePage" class="panel page hidden">
-<h2>My Profile</h2>
-<div class="row" style="align-items:center"><div id="profileAvatar" class="avatar">WB</div><div><div id="profileEmail" class="small"></div><label for="photoFile">Profile photo</label><input id="photoFile" type="file" accept="image/*"></div></div>
-<label>Display name</label><input id="profileName" maxlength="40" placeholder="Your name">
-<label>Bio</label><textarea id="profileBio" maxlength="160" rows="3" placeholder="Write a short bio"></textarea>
-<button id="saveProfile" style="width:100%;margin-top:12px">SAVE PROFILE</button>
-<div id="profileMsg" class="msg"></div>
+<h2>My Profile</h2><div class="row" style="align-items:center"><div id="profileAvatar" class="avatar">WB</div><div><div id="profileEmail" class="small"></div><label for="photoUrl">Profile photo URL</label><input id="photoUrl" type="url" placeholder="Paste your image URL"></div></div>
+<label>Display name</label><input id="profileName" maxlength="40" placeholder="Your name"><label>Bio</label><textarea id="profileBio" maxlength="160" rows="3" placeholder="Write a short bio"></textarea>
+<button id="saveProfile" style="width:100%;margin-top:12px">SAVE PROFILE</button><div id="profileMsg" class="msg"></div>
 <h3>Your Friend Code</h3><div class="row"><input id="myFriendCode" readonly><button class="secondary" id="copyCode">COPY</button></div>
+<p class="small">Photo tip: use a publicly accessible image URL. Firebase Storage is not used by this version.</p>
 </section>
-
 <section id="friendsPage" class="panel page hidden">
-<h2>Find Friends</h2><label>Enter 8-character Friend Code</label>
-<div class="row"><input id="friendCodeInput" maxlength="8" placeholder="ABCDEFG2"><button id="sendRequestBtn">SEND</button></div>
-<div id="requestMsg" class="msg"></div>
-<div class="grid"><div><h3>Incoming Requests</h3><div id="incomingList"></div></div><div><h3>Outgoing Requests</h3><div id="outgoingList"></div></div></div>
-<h3 style="margin-top:18px">My Friends</h3><div id="friendsList"></div>
+<h2>Find Friends</h2><p class="small">You can add friends by their code or find public profiles in the Search tab.</p><label>Enter 8-character Friend Code</label><div class="row"><input id="friendCodeInput" maxlength="8" placeholder="ABCDEFG2"><button id="sendRequestBtn">SEND</button></div><div id="requestMsg" class="msg"></div>
+<div class="grid"><div><h3>Incoming Requests</h3><div id="incomingList"></div></div><div><h3>Outgoing Requests</h3><div id="outgoingList"></div></div></div><h3 style="margin-top:18px">My Friends</h3><div id="friendsList"></div>
 </section>
-
 <section id="privatePage" class="panel page hidden">
-<h2>Private Chat</h2><div class="grid"><div><h3>Choose a friend</h3><div id="privateFriends"></div></div><div>
-<div id="privateChatEmpty" class="muted">Choose a friend to chat.</div>
-<div id="privateChatArea" class="hidden"><h3 id="chatFriendName">Private chat</h3><div id="typingStatus" class="small"></div><div class="chatbox" id="privateMessages"></div><form class="sendrow" id="privateForm"><input id="privateText" maxlength="500" placeholder="Write a private message..." required><button>Send</button></form></div>
-<div id="privateChatMsg" class="msg"></div>
-</div></div>
+<h2>Private Chat</h2><div class="grid"><div><h3>Choose a friend</h3><div id="privateFriends"></div></div><div><div id="privateChatEmpty" class="muted">Choose a friend to chat.</div><div id="privateChatArea" class="hidden"><h3 id="chatFriendName">Private chat</h3><div id="typingStatus" class="small"></div><div class="chatbox" id="privateMessages"></div><div class="emoji-row" id="privateEmoji"><button type="button">😀</button><button type="button">😂</button><button type="button">❤️</button><button type="button">👍</button><button type="button">✨</button><button type="button">🥳</button></div><form class="sendrow" id="privateForm"><input id="privateText" maxlength="500" placeholder="Write a private message..." required><button>Send</button></form></div><div id="privateChatMsg" class="msg"></div></div></div>
 </section>
+<section id="searchPage" class="panel page hidden"><h2>Discover Members</h2><p class="small">Search public profiles by display name.</p><div class="sendrow"><input id="userSearchInput" maxlength="40" placeholder="Type a member name..."><button id="userSearchBtn" type="button">SEARCH</button></div><div id="userSearchMsg" class="msg"></div><div id="userSearchResults" class="search-results"></div></section>
+<section id="adminPage" class="panel page hidden"><h2>Owner Dashboard</h2><p class="small">Read-only overview. Secure moderation requires Firebase Database Rules; a browser-only admin check is not security.</p><div class="feature-grid"><div class="stat"><strong id="adminUidShort">—</strong><span>Your account UID</span></div><div class="stat"><strong id="adminFriendsCount">0</strong><span>Friends loaded</span></div><div class="stat"><strong id="adminRequestsCount">0</strong><span>Pending requests</span></div><div class="stat"><strong id="adminMessagesCount">0</strong><span>Public messages loaded</span></div></div><div class="item" style="margin-top:14px"><strong>Admin setup</strong><p class="small">To show this page for your owner account, add your Firebase Authentication UID to the ADMIN_UIDS array in the script. This only reveals the read-only dashboard; it does not grant database permissions.</p></div></section>
 </main>
-<div class="footer">WAQAS BALOUCH • VERSION 1.2</div>
+<div class="footer">WAQAS BALOUCH • VERSION 2.0 • BLACK & TEAL</div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script>
 "use strict";
 const firebaseConfig={
- apiKey:"AIzaSyDBdkhEsXXNSf5xGq8CB8rOdwXBNjDRaFk",
+ apiKey:"PASTE_YOUR_EXISTING_FIREBASE_WEB_API_KEY_HERE",
  authDomain:"waqas-website.firebaseapp.com",
  databaseURL:"https://waqas-website-default-rtdb.asia-southeast1.firebasedatabase.app",
  projectId:"waqas-website",
@@ -89,205 +71,53 @@ const firebaseConfig={
  messagingSenderId:"882162880960",
  appId:"1:882162880960:web:ad7a91babdab5ec31b3825"
 };
- let privateQuery = null;
-let privateRemoveListener = null;
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), db=firebase.database(), storage=firebase.storage();
+const auth=firebase.auth(),db=firebase.database();
+// Optional: put your own Firebase Authentication UID here to show the read-only Owner Dashboard.
+const ADMIN_UIDS=[];
 const $=id=>document.getElementById(id);
-let currentUser=null, authMode="login", selectedFriend=null, privateListener=null, publicListener=null, friendsCache={}, typingTimer=null, typingRef=null, presenceRef=null;
+let currentUser=null,authMode="login",selectedFriend=null,publicListener=null,publicRemoveListener=null,privateQuery=null,privateListener=null,privateRemoveListener=null,typingRef=null,typingListenerRef=null,typingListener=null,typingTimer=null,friendsCache={},requestWatchRef=null,seenRequestKeys=new Set();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function showMsg(id,text,error=false){$(id).textContent=text;$(id).classList.toggle("error",!!error)}
-function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("authTitle").textContent=signup?"Create Account":"Welcome Back";$("authSubmit").textContent=signup?"CREATE ACCOUNT":"LOGIN";$("nameWrap").classList.toggle("hidden",!signup);$("authPassword").autocomplete=signup?"new-password":"current-password";$("loginTab").className=signup?"secondary":"";$("signupTab").className=signup?"":"secondary"}
-$("loginTab").onclick=()=>setAuthMode("login");$("signupTab").onclick=()=>setAuthMode("signup");setAuthMode("login");
- db.ref("publicProfiles/"+cred.user.uid).set({
-  displayName:name,
-  photoURL:"https://raw.githubusercontent.com/waqaskhan590/index.html/93325d3b7e923999fc0f68e93779151f96ae9ef6/profile.jpg",
-  bio:""
-});
-$("forgotBtn").onclick=async()=>{const email=$("authEmail").value.trim();if(!email)return showMsg("authMsg","Enter your email first.",true);try{await auth.sendPasswordResetEmail(email);showMsg("authMsg","Password reset email sent.")}catch(e){showMsg("authMsg",e.message,true)}};
-$("logoutBtn").onclick=()=>auth.signOut();
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-page]").forEach(x=>x.className=x===b?"active":"secondary");document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==b.dataset.page));if(b.dataset.page==="friendsPage")loadFriends();if(b.dataset.page==="privatePage")loadPrivateFriends()});
+function showMsg(id,message,error=false){$(id).textContent=message;$(id).classList.toggle("error",!!error)}
+function formatTime(ts){if(!ts)return "";const d=new Date(ts);return isNaN(d)?"":d.toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}
+function updateAdminStats(){if(!currentUser)return;$("adminUidShort").textContent=currentUser.uid.slice(0,10)+"…";$("adminFriendsCount").textContent=Object.keys(friendsCache).length;$("adminMessagesCount").textContent=$("publicChat").children.length}
+function addEmoji(inputId,emoji){const el=$(inputId);if(!el)return;el.value+=emoji;el.focus()}
+function setupEmoji(){["publicEmoji","privateEmoji"].forEach((id)=>{const row=$(id);if(row)row.querySelectorAll("button").forEach(b=>b.onclick=()=>addEmoji(id==="publicEmoji"?"publicText":"privateText",b.textContent))})}
+function setupTheme(){const saved=localStorage.getItem("wb-theme");if(saved==="light")document.body.classList.add("light-mode");$("themeBtn").textContent=document.body.classList.contains("light-mode")?"🌙 Dark Mode":"☀️ Light Mode"}
+$("themeBtn").onclick=()=>{document.body.classList.toggle("light-mode");const light=document.body.classList.contains("light-mode");localStorage.setItem("wb-theme",light?"light":"dark");$("themeBtn").textContent=light?"🌙 Dark Mode":"☀️ Light Mode"};
+$("notifyBtn").onclick=async()=>{if(!("Notification" in window))
+ {showMsg("globalMsg","This browser does not support notifications.",true);return}try{const permission=await Notification.requestPermission();showMsg("globalMsg",permission==="granted"?"Browser notifications enabled.":"Notification permission was not granted.",permission!=="granted")}catch(e){showMsg("globalMsg","Could not enable notifications.",true)}};
+setupTheme();setupEmoji();
 function pairPath(a,b){return a<b?[a,b]:[b,a]}
 function makeCode(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let out="";for(let i=0;i<8;i++)out+=chars[Math.floor(Math.random()*chars.length)];return out}
-async function ensureFriendCode(){const snap=await db.ref("users/"+currentUser.uid+"/friendCode").once("value");if(snap.exists()){$("myFriendCode").value=snap.val();return}let code;for(let i=0;i<8;i++){code=makeCode();const exists=await db.ref("friendCodes/"+code).once("value");if(!exists.exists())break}await db.ref("friendCodes/"+code).set({uid:currentUser.uid});await db.ref("users/"+currentUser.uid+"/friendCode").set(code);$("myFriendCode").value=code}
-$("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText($("myFriendCode").value);showMsg("profileMsg","Friend Code copied.")}catch(e){showMsg("profileMsg","Your Friend Code: "+$("myFriendCode").value)}};
-async function loadProfile(){const s=await db.ref("users/"+currentUser.uid).once("value"),u=s.val()||{};$("profileName").value=u.displayName||"";$("profileBio").value=u.bio||"";$("profileEmail").textContent=currentUser.email||"";$("welcomeName").textContent="Welcome, "+(u.displayName||currentUser.email);$("accountEmail").textContent=currentUser.email||"";const p=await db.ref("publicProfiles/"+currentUser.uid).once("value"),photo=(p.val()||{}).photoURL||"";$("profileAvatar").innerHTML=photo?'<img alt="Profile photo" src="'+esc(photo)+'">':"WB"}
-$("saveProfile").onclick=async()=>{try{const displayName=$("profileName").value.trim().slice(0,40),bio=$("profileBio").value.trim().slice(0,160);if(!displayName)throw Error("Enter your display name.");await db.ref("users/"+currentUser.uid).update({displayName,bio});await db.ref("publicProfiles/"+currentUser.uid).update({displayName,bio});showMsg("profileMsg","Profile saved.");loadProfile()}catch(e){showMsg("profileMsg",e.message,true)}};
-$("photoFile").onchange=async()=>{const file=$("photoFile").files[0];if(!file)return;if(!file.type.startsWith("image/")||file.size>3*1024*1024){showMsg("profileMsg","Choose an image under 3 MB.",true);return}try{showMsg("profileMsg","Uploading photo...");const ref=storage.ref("profilePictures/"+currentUser.uid+"/profile.jpg");await ref.put(file);const url=await ref.getDownloadURL();await db.ref("publicProfiles/"+currentUser.uid).update({photoURL:url});await db.ref("users/"+currentUser.uid).update({photoURL:url});await loadProfile();showMsg("profileMsg","Photo uploaded.")}catch(e){showMsg("profileMsg",e.message,true)}};
- $("publicForm").onsubmit=async e=>{e.preventDefault();const text=$("publicText").value.trim();if(!text)return;try{const u=(await db.ref("users/"+currentUser.uid).once("value")).val()||{};await db.ref("publicMessages").push({uid:currentUser.uid,name:u.displayName||"Member",text,createdAt:firebase.database.ServerValue.TIMESTAMP});$("publicText").value=""}catch(e){showMsg("globalMsg",e.message,true)}};
-async function sendFriendRequest(){const code=$("friendCodeInput").value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{8}$/.test(code))return showMsg("requestMsg","Enter a valid 8-character code.",true);try{const snap=await db.ref("friendCodes/"+code).once("value");if(!snap.exists())throw Error("Friend Code not found.");const target=snap.val().uid;if(!target||target===currentUser.uid)throw Error("You cannot add yourself.");const old=await db.ref("friendRequests/"+target+"/"+currentUser.uid).once("value");if(old.exists())throw Error("Request already exists.");const me=(await db.ref("users/"+currentUser.uid).once("value")).val()||{};const data={from:currentUser.uid,to:target,name:me.displayName||"Member",status:"pending",createdAt:firebase.database.ServerValue.TIMESTAMP};await db.ref("friendRequests/"+target+"/"+currentUser.uid).set(data);await db.ref("outgoingRequests/"+currentUser.uid+"/"+target).set(data);$("friendCodeInput").value="";showMsg("requestMsg","Friend request sent.");loadFriends()}catch(e){showMsg("requestMsg",e.message,true)}}
-
-let removeListener = null;
-
-async function loadPublicChat(){
-  const box = $("publicChat");
-  const ref = db.ref("publicMessages").limitToLast(60);
-
-  if(publicListener){
-    db.ref("publicMessages").off("child_added", publicListener);
-  }
-  if(removeListener){
-    db.ref("publicMessages").off("child_removed", removeListener);
-  }
-
-  box.innerHTML = "";
-
-  publicListener = s => {
-    const m = s.val() || {};
-    const el = document.createElement("div");
-    el.className = "bubble" +
-      (m.uid === currentUser.uid ? " mine" : "");
-    el.dataset.id = s.key;
-
-    const info = document.createElement("small");
-    info.textContent = (m.name || "Member") + " • " +
-      (m.uid === currentUser.uid ? "You" : "Member");
-
-    const msg = document.createElement("div");
-    msg.textContent = m.text || "";
-    el.append(info, msg);
-
-    if(m.uid === currentUser.uid){
-      const del = document.createElement("button");
-      del.textContent = "🗑 Delete";
-      del.className = "secondary";
-      del.style.display = "block";
-      del.style.marginTop = "8px";
-
-      del.onclick = async () => {
-        if(!confirm("Delete this message for everyone?")) return;
-        try{
-          await db.ref("publicMessages/" + s.key).remove();
-        }catch(e){
-          showMsg("globalMsg", e.message, true);
-        }
-      };
-      el.append(del);
-    }
-
-    box.append(el);
-    box.scrollTop = box.scrollHeight;
-  };
-
-  removeListener = s => {
-    [...box.children].forEach(el => {
-      if(el.dataset.id === s.key) el.remove();
-    });
-  };
-
-  ref.on("child_added", publicListener);
-  ref.on("child_removed", removeListener);
- }
- 
+function setAvatar(el,url,label="WB"){el.textContent="";if(url){const img=document.createElement("img");img.alt="Profile photo";img.src=url;img.onerror=()=>{el.textContent=label};el.append(img)}else el.textContent=label}
+function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("authTitle").textContent=signup?"Create Account":"Welcome Back";$("authSubmit").textContent=signup?"CREATE ACCOUNT":"LOGIN";$("nameWrap").classList.toggle("hidden",!signup);$("authName").required=signup;$("authPassword").autocomplete=signup?"new-password":"current-password";$("loginTab").className=signup?"secondary":"";$("signupTab").className=signup?"":"secondary"}
+$("loginTab").onclick=()=>setAuthMode("login");$("signupTab").onclick=()=>setAuthMode("signup");setAuthMode("login");
+$("authForm").onsubmit=async e=>{e.preventDefault();const email=$("authEmail").value.trim(),password=$("authPassword").value,name=$("authName").value.trim().slice(0,40);try{showMsg("authMsg","Please wait...");if(authMode==="signup"){if(!name)throw Error("Enter your display name.");const cred=await auth.createUserWithEmailAndPassword(email,password);await db.ref("users/"+cred.user.uid).set({displayName:name,bio:""});await db.ref("publicProfiles/"+cred.user.uid).set({displayName:name,bio:"",photoURL:""});}else{await auth.signInWithEmailAndPassword(email,password);}showMsg("authMsg","Success!");}catch(err){showMsg("authMsg",err.message,true)}};
+$("forgotBtn").onclick=async()=>{const email=$("authEmail").value.trim();if(!email)return showMsg("authMsg","Enter your email first.",true);try{await auth.sendPasswordResetEmail(email);showMsg("authMsg","Password reset email sent.")}catch(e){showMsg("authMsg",e.message,true)}};
+$("logoutBtn").onclick=()=>auth.signOut();
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-page]").forEach(x=>{x.classList.toggle("active",x===b);x.classList.toggle("secondary",x!==b)});document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==b.dataset.page));if(b.dataset.page==="friendsPage")loadFriends();if(b.dataset.page==="privatePage")loadPrivateFriends();if(b.dataset.page==="adminPage")updateAdminStats()});
+async function ensureFriendCode(){const ref=db.ref("users/"+currentUser.uid+"/friendCode"),snap=await ref.once("value");if(snap.exists()){$("myFriendCode").value=snap.val();return}let code="",found=false;for(let i=0;i<12;i++){code=makeCode();const exists=await db.ref("friendCodes/"+code).once("value");if(!exists.exists()){found=true;break}}if(!found)throw Error("Could not create a Friend Code. Try again.");await db.ref("friendCodes/"+code).set({uid:currentUser.uid});await ref.set(code);$("myFriendCode").value=code}
+$("copyCode").onclick=async()=>{const code=$("myFriendCode").value;try{await navigator.clipboard.writeText(code);showMsg("profileMsg","Friend Code copied.")}catch(e){showMsg("profileMsg","Your Friend Code: "+code)}};
+async function loadProfile(){const uid=currentUser.uid;const [s,p]=await Promise.all([db.ref("users/"+uid).once("value"),db.ref("publicProfiles/"+uid).once("value")]);const u=s.val()||{},pub=p.val()||{};$("profileName").value=u.displayName||pub.displayName||"";$("profileBio").value=u.bio||pub.bio||"";$("photoUrl").value=pub.photoURL||u.photoURL||"";$("profileEmail").textContent=currentUser.email||"";$("welcomeName").textContent="Welcome, "+(u.displayName||currentUser.email);$("accountEmail").textContent=currentUser.email||"";setAvatar($("profileAvatar"),$("photoUrl").value,"WB")}
+$("saveProfile").onclick=async()=>{try{const displayName=$("profileName").value.trim().slice(0,40),bio=$("profileBio").value.trim().slice(0,160),photoURL=$("photoUrl").value.trim();if(!displayName)throw Error("Enter your display name.");if(photoURL&&!/^https:\/\/\S+$/i.test(photoURL))throw Error("Use a valid HTTPS image URL.");await db.ref("users/"+currentUser.uid).update({displayName,bio,photoURL});await db.ref("publicProfiles/"+currentUser.uid).update({displayName,bio,photoURL});await loadProfile();showMsg("profileMsg","Profile saved.")}catch(e){showMsg("profileMsg",e.message,true)}};
+$("photoUrl").oninput=()=>setAvatar($("profileAvatar"),$("photoUrl").value.trim(),"WB");
+$("publicForm").onsubmit=async e=>{e.preventDefault();const text=$("publicText").value.trim();if(!text)return;try{const u=(await db.ref("users/"+currentUser.uid).once("value")).val()||{};await
+ db.ref("publicMessages").push({uid:currentUser.uid,name:u.displayName||"Member",text,createdAt:firebase.database.ServerValue.TIMESTAMP});$("publicText").value=""}catch(e){showMsg("globalMsg",e.message,true)}};
+async function sendFriendRequest(){const code=$("friendCodeInput").value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{8}$/.test(code))return showMsg("requestMsg","Enter a valid 8-character code.",true);try{const snap=await db.ref("friendCodes/"+code).once("value");if(!snap.exists())throw Error("Friend Code not found.");const target=snap.val().uid;if(!target||target===currentUser.uid)throw Error("You cannot add yourself.");const [old,me]=await Promise.all([db.ref("friendRequests/"+target+"/"+currentUser.uid).once("value"),db.ref("users/"+currentUser.uid).once("value")]);if(old.exists())throw Error("Request already exists.");const data={from:currentUser.uid,to:target,name:(me.val()||{}).displayName||"Member",status:"pending",createdAt:firebase.database.ServerValue.TIMESTAMP};await db.ref("friendRequests/"+target+"/"+currentUser.uid).set(data);await db.ref("outgoingRequests/"+currentUser.uid+"/"+target).set(data);$("friendCodeInput").value="";showMsg("requestMsg","Friend request sent.");await loadFriends()}catch(e){showMsg("requestMsg",e.message,true)}}
 $("sendRequestBtn").onclick=sendFriendRequest;
-async function acceptRequest(fromUid,accept){const status=accept?"accepted":"declined";try{const reqRef=db.ref("friendRequests/"+currentUser.uid+"/"+fromUid),snap=await reqRef.once("value");if(!snap.exists())return;await reqRef.update({status});await db.ref("outgoingRequests/"+fromUid+"/"+currentUser.uid).update({status});if(accept){await db.ref("friendships/"+currentUser.uid+"/"+fromUid).set(true);await db.ref("friendships/"+fromUid+"/"+currentUser.uid).set(true)}loadFriends()}catch(e){showMsg("requestMsg",e.message,true)}}
-async function loadFriends(){if(!currentUser)return;const [inc,out,fr]=await Promise.all([db.ref("friendRequests/"+currentUser.uid).once("value"),db.ref("outgoingRequests/"+currentUser.uid).once("value"),db.ref("friendships/"+currentUser.uid).once("value")]);$("incomingList").innerHTML="";$("outgoingList").innerHTML="";$("friendsList").innerHTML="";friendsCache={};inc.forEach(s=>{const r=s.val()||{};if(r.status!=="pending")return;const d=document.createElement("div");d.className="item";d.innerHTML="<div>"+esc(r.name||"Member")+"</div>";const row=document.createElement("div");row.className="row";const yes=document.createElement("button");yes.textContent="Accept";yes.onclick=()=>acceptRequest(s.key,true);const no=document.createElement("button");no.textContent="Decline";no.className="secondary";no.onclick=()=>acceptRequest(s.key,false);row.append(yes,no);d.append(row);$("incomingList").append(d)});out.forEach(s=>{const r=s.val()||{};if(r.status==="pending"){const d=document.createElement("div");d.className="item";d.textContent="Request sent • "+s.key.slice(0,8);$("outgoingList").append(d)}});fr.forEach(s=>{if(s.val()!==true)return;friendsCache[s.key]=true;const d=document.createElement("div");d.className="item";d.textContent="Friend • "+s.key.slice(0,8);$("friendsList").append(d)});if(!$("incomingList").children.length)$("incomingList").textContent="No pending requests.";if(!$("outgoingList").children.length)$("outgoingList").textContent="No pending requests.";if(!$("friendsList").children.length)$("friendsList").textContent="No friends yet."}
-async function loadPrivateFriends(){await loadFriends();const box=$("privateFriends");box.innerHTML="";for(const uid of Object.keys(friendsCache)){const p=(await db.ref("publicProfiles/"+uid).once("value")).val()||{};const b=document.createElement("button");b.className="secondary";b.style.width="100%";b.style.margin="4px 0";b.textContent=p.displayName||"Friend";b.onclick=()=>openPrivateChat(uid,p.displayName||"Friend");box.append(b)}if(!box.children.length)box.textContent="Accept a friend request to start chatting."}
+let publicQuery=null;
+asasync function watchFriendRequests(){if(requestWatchRef)requestWatchRef.off();requestWatchRef=db.ref("friendRequests/"+currentUser.uid);const initial=await requestWatchRef.once("value");seenRequestKeys=new Set(Object.keys(initial.val()||{}));requestWatchRef.on("child_added",snap=>{if(seenRequestKeys.has(snap.key))return;seenRequestKeys.add(snap.key);const r=snap.val()||{};if(r.status==="pending"&&"Notification" in window&&Notification.permission==="granted")new Notification("New friend request",{body:(r.name||"Someone")+" sent you a friend request."});loadFriends().catch(()=>{})});requestWatchRef.on("child_changed",()=>loadFriends().catch(()=>{}))}
 
-function closePrivateChat(){
-  if(privateQuery){
-    privateQuery.off("child_added",privateListener);
-    privateQuery.off("child_removed",privateRemoveListener);
-  }
+$("publicSearch").oninput=()=>{const q=$("publicSearch").value.trim().toLowerCase();[...$("publicChat").children].forEach(el=>el.classList.toggle("hidden",q&&!el.textContent.toLowerCase().includes(q)))};
+async function searchUsers(){const q=$("userSearchInput").value.trim().toLowerCase();if(!q)return showMsg("userSearchMsg","Type a name to search.",true);const box=$("userSearchResults");box.innerHTML="";showMsg("userSearchMsg","Searching public profiles...");try{const snap=await db.ref("publicProfiles").once("value");let count=0;snap.forEach(child=>{const uid=child.key,p=child.val()||{},name=(p.displayName||"").toLowerCase();if(uid!==currentUser.uid&&name.includes(q)){count++;const card=document.createElement("div");card.className="item";const row=document.createElement("div");row.className="row";const av=document.createElement("span");av.className="miniAvatar";setAvatar(av,p.photoURL||"",(p.displayName||"M").slice(0,1).toUpperCase());const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=p.displayName||"Member";const bio=document.createElement("div");bio.className="small";bio.textContent=p.bio||"No bio added";info.append(strong,bio);const btn=document.createElement("button");btn.textContent="ADD FRIEND";btn.className="secondary";btn.onclick=()=>sendRequestToUid(uid,p.displayName||"Member");row.append(av,info,btn);card.append(row);box.append(card)}});showMsg("userSearchMsg",count?count+" member(s) found.":"No matching public profiles found.")}catch(e){showMsg("userSearchMsg",e.message,true)}}
+$("userSearchBtn").onclick=searchUsers;
+$("userSearchInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();searchUsers()}};
+async function sendRequestToUid(target,name){try{if(friendsCache[target])throw Error("This member is already your friend.");const [old,me]=await Promise.all([db.ref("friendRequests/"+target+"/"+currentUser.uid).once("value"),db.ref("users/"+currentUser.uid).once("value")]);if(old.exists())throw Error("A request already exists.");const data={from:currentUser.uid,to:target,name:(me.val()||{}).displayName||"Member",status:"pending",createdAt:firebase.database.ServerValue.TIMESTAMP};await db.ref("friendRequests/"+target+"/"+currentUser.uid).set(data);await db.ref("outgoingRequests/"+currentUser.uid+"/"+target).set(data);showMsg("userSearchMsg","Friend request sent to "+name+".");}catch(e){showMsg("userSearchMsg",e.message,true)}}
 
-  if(typingRef) typingRef.remove().catch(()=>{});
-
-  selectedFriend = null;
-  privateListener = null;
-  privateRemoveListener = null;
-  privateQuery = null;
-  typingRef = null;
-
-  $("privateChatArea").classList.add("hidden");
-  $("privateChatEmpty").classList.remove("hidden");
- }
- 
-async function openPrivateChat(friendUid,name){
-  closePrivateChat();
-
-  selectedFriend = friendUid;
-
-  $("privateChatEmpty").classList.add("hidden");
-  $("privateChatArea").classList.remove("hidden");
-  $("chatFriendName").textContent = name;
-
-  const [a,b] = pairPath(currentUser.uid,friendUid);
-  const base = "privateMessages/"+a+"/"+b;
-
-  privateQuery = db.ref(base).limitToLast(100);
-  const box = $("privateMessages");
-  box.innerHTML = "";
-
-  privateListener = s => {
-    const m = s.val() || {};
-    const el = document.createElement("div");
-
-    el.className = "bubble" +
-      (m.senderId === currentUser.uid ? " mine" : "");
-
-    el.dataset.id = s.key;
-
-    const info = document.createElement("small");
-    info.textContent = m.senderId === currentUser.uid
-      ? "You"
-      : name;
-
-    const msg = document.createElement("div");
-    msg.textContent = m.text || "";
-
-    el.append(info,msg);
-
-    if(m.senderId === currentUser.uid){
-      const del = document.createElement("button");
-      del.textContent = "🗑 Delete";
-      del.className = "secondary";
-      del.style.display = "block";
-      del.style.marginTop = "8px";
-
-      del.onclick = async () => {
-        if(!confirm("Delete this message for everyone?")) return;
-
-        try{
-          await db.ref(base+"/"+s.key).remove();
-        }catch(e){
-          showMsg("privateChatMsg",e.message,true);
-        }
-      };
-
-      el.append(del);
-    }
-
-    box.append(el);
-    box.scrollTop = box.scrollHeight;
-  };
-
-  privateRemoveListener = s => {
-    [...box.children].forEach(el => {
-      if(el.dataset.id === s.key) el.remove();
-    });
-  };
-
-  privateQuery.on("child_added",privateListener);
-  privateQuery.on("child_removed",privateRemoveListener);
-
-  typingRef = db.ref("typing/"+a+"/"+b+"/"+currentUser.uid);
-
-  $("privateText").oninput = () => {
-    if(!selectedFriend) return;
-    typingRef.set(true);
-    clearTimeout(typingTimer);
-    typingTimer = setTimeout(() => typingRef.set(false),1200);
-  };
-
-  db.ref("typing/"+a+"/"+b+"/"+friendUid).on("value",s => {
-    $("typingStatus").textContent =
-      s.val() ? name+" is typing..." : "";
-  });
-       }
- 
-$("privateForm").onsubmit=async e=>{e.preventDefault();if(!selectedFriend)return;const text=$("privateText").value.trim();if(!text)return;try{const [a,b]=pairPath(currentUser.uid,selectedFriend);await db.ref("privateMessages/"+a+"/"+b).push({senderId:currentUser.uid,text,createdAt:firebase.database.ServerValue.TIMESTAMP});$("privateText").value="";if(typingRef)typingRef.set(false)}catch(e){showMsg("privateChatMsg",e.message,true)}};
-function startPresence(){const ref=db.ref("users/"+currentUser.uid+"/presence");presenceRef=ref;ref.onDisconnect().set({state:"offline",lastSeen:firebase.database.ServerValue.TIMESTAMP});ref.set({state:"online",lastSeen:firebase.database.ServerValue.TIMESTAMP})}
-auth.onAuthStateChanged(async user=>{currentUser=user;if(!user){$("authPanel").classList.remove("hidden");$("appPanel").classList.add("hidden");if(publicListener)db.ref("publicMessages").off("child_added",publicListener);return}try{$("authPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");await loadProfile();await ensureFriendCode();startPresence();loadPublicChat();await loadFriends()}catch(e){showMsg("globalMsg",e.message,true)}});
+auth.onAuthStateChanged(async user=>{currentUser=user;if(!user){if(requestWatchRef)requestWatchRef.off();requestWatchRef=null;closePrivateChat();$("authPanel").classList.remove("hidden");$("appPanel").classList.add("hidden");if(publicQuery){publicQuery.off("child_added",publicListener);publicQuery.off("child_removed",publicRemoveListener)}return}try{$("authPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");await loadProfile();await ensureFriendCode();startPresence();$("adminNav").classList.toggle("hidden",!ADMIN_UIDS.includes(user.uid));await loadPublicChat();await loadFriends();await watchFriendRequests()}catch(e){showMsg("globalMsg",e.message,true)}});
 </script>
 </body>
 </html>
+
+                                    
