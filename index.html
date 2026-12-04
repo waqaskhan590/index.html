@@ -110,7 +110,68 @@ $("saveProfile").onclick=async()=>{try{const displayName=$("profileName").value.
 $("photoFile").onchange=async()=>{const file=$("photoFile").files[0];if(!file)return;if(!file.type.startsWith("image/")||file.size>3*1024*1024){showMsg("profileMsg","Choose an image under 3 MB.",true);return}try{showMsg("profileMsg","Uploading photo...");const ref=storage.ref("profilePictures/"+currentUser.uid+"/profile.jpg");await ref.put(file);const url=await ref.getDownloadURL();await db.ref("publicProfiles/"+currentUser.uid).update({photoURL:url});await db.ref("users/"+currentUser.uid).update({photoURL:url});await loadProfile();showMsg("profileMsg","Photo uploaded.")}catch(e){showMsg("profileMsg",e.message,true)}};
  $("publicForm").onsubmit=async e=>{e.preventDefault();const text=$("publicText").value.trim();if(!text)return;try{const u=(await db.ref("users/"+currentUser.uid).once("value")).val()||{};await db.ref("publicMessages").push({uid:currentUser.uid,name:u.displayName||"Member",text,createdAt:firebase.database.ServerValue.TIMESTAMP});$("publicText").value=""}catch(e){showMsg("globalMsg",e.message,true)}};
 async function sendFriendRequest(){const code=$("friendCodeInput").value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{8}$/.test(code))return showMsg("requestMsg","Enter a valid 8-character code.",true);try{const snap=await db.ref("friendCodes/"+code).once("value");if(!snap.exists())throw Error("Friend Code not found.");const target=snap.val().uid;if(!target||target===currentUser.uid)throw Error("You cannot add yourself.");const old=await db.ref("friendRequests/"+target+"/"+currentUser.uid).once("value");if(old.exists())throw Error("Request already exists.");const me=(await db.ref("users/"+currentUser.uid).once("value")).val()||{};const data={from:currentUser.uid,to:target,name:me.displayName||"Member",status:"pending",createdAt:firebase.database.ServerValue.TIMESTAMP};await db.ref("friendRequests/"+target+"/"+currentUser.uid).set(data);await db.ref("outgoingRequests/"+currentUser.uid+"/"+target).set(data);$("friendCodeInput").value="";showMsg("requestMsg","Friend request sent.");loadFriends()}catch(e){showMsg("requestMsg",e.message,true)}}
- async function loadPublicChat(){if(publicListener)db.ref("publicMessages").off("child_added",publicListener);const box=$("publicChat");box.innerHTML="";publicListener=s=>{const m=s.val()||{},el=document.createElement("div");el.className="bubble"+(m.uid===currentUser.uid?" mine":"");el.innerHTML="<small>"+esc(m.name||"Member")+" • "+(m.uid===currentUser.uid?"You":"Member")+"</small>"+esc(m.text||"");box.appendChild(el);box.scrollTop=box.scrollHeight};db.ref("publicMessages").limitToLast(60).on("child_added",publicListener)}
+
+let removeListener = null;
+
+async function loadPublicChat(){
+  const box = $("publicChat");
+  const ref = db.ref("publicMessages").limitToLast(60);
+
+  if(publicListener){
+    db.ref("publicMessages").off("child_added", publicListener);
+  }
+  if(removeListener){
+    db.ref("publicMessages").off("child_removed", removeListener);
+  }
+
+  box.innerHTML = "";
+
+  publicListener = s => {
+    const m = s.val() || {};
+    const el = document.createElement("div");
+    el.className = "bubble" +
+      (m.uid === currentUser.uid ? " mine" : "");
+    el.dataset.id = s.key;
+
+    const info = document.createElement("small");
+    info.textContent = (m.name || "Member") + " • " +
+      (m.uid === currentUser.uid ? "You" : "Member");
+
+    const msg = document.createElement("div");
+    msg.textContent = m.text || "";
+    el.append(info, msg);
+
+    if(m.uid === currentUser.uid){
+      const del = document.createElement("button");
+      del.textContent = "🗑 Delete";
+      del.className = "secondary";
+      del.style.display = "block";
+      del.style.marginTop = "8px";
+
+      del.onclick = async () => {
+        if(!confirm("Delete this message for everyone?")) return;
+        try{
+          await db.ref("publicMessages/" + s.key).remove();
+        }catch(e){
+          showMsg("globalMsg", e.message, true);
+        }
+      };
+      el.append(del);
+    }
+
+    box.append(el);
+    box.scrollTop = box.scrollHeight;
+  };
+
+  removeListener = s => {
+    [...box.children].forEach(el => {
+      if(el.dataset.id === s.key) el.remove();
+    });
+  };
+
+  ref.on("child_added", publicListener);
+  ref.on("child_removed", removeListener);
+ }
  
 $("sendRequestBtn").onclick=sendFriendRequest;
 async function acceptRequest(fromUid,accept){const status=accept?"accepted":"declined";try{const reqRef=db.ref("friendRequests/"+currentUser.uid+"/"+fromUid),snap=await reqRef.once("value");if(!snap.exists())return;await reqRef.update({status});await db.ref("outgoingRequests/"+fromUid+"/"+currentUser.uid).update({status});if(accept){await db.ref("friendships/"+currentUser.uid+"/"+fromUid).set(true);await db.ref("friendships/"+fromUid+"/"+currentUser.uid).set(true)}loadFriends()}catch(e){showMsg("requestMsg",e.message,true)}}
