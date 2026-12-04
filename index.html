@@ -178,7 +178,90 @@ async function acceptRequest(fromUid,accept){const status=accept?"accepted":"dec
 async function loadFriends(){if(!currentUser)return;const [inc,out,fr]=await Promise.all([db.ref("friendRequests/"+currentUser.uid).once("value"),db.ref("outgoingRequests/"+currentUser.uid).once("value"),db.ref("friendships/"+currentUser.uid).once("value")]);$("incomingList").innerHTML="";$("outgoingList").innerHTML="";$("friendsList").innerHTML="";friendsCache={};inc.forEach(s=>{const r=s.val()||{};if(r.status!=="pending")return;const d=document.createElement("div");d.className="item";d.innerHTML="<div>"+esc(r.name||"Member")+"</div>";const row=document.createElement("div");row.className="row";const yes=document.createElement("button");yes.textContent="Accept";yes.onclick=()=>acceptRequest(s.key,true);const no=document.createElement("button");no.textContent="Decline";no.className="secondary";no.onclick=()=>acceptRequest(s.key,false);row.append(yes,no);d.append(row);$("incomingList").append(d)});out.forEach(s=>{const r=s.val()||{};if(r.status==="pending"){const d=document.createElement("div");d.className="item";d.textContent="Request sent • "+s.key.slice(0,8);$("outgoingList").append(d)}});fr.forEach(s=>{if(s.val()!==true)return;friendsCache[s.key]=true;const d=document.createElement("div");d.className="item";d.textContent="Friend • "+s.key.slice(0,8);$("friendsList").append(d)});if(!$("incomingList").children.length)$("incomingList").textContent="No pending requests.";if(!$("outgoingList").children.length)$("outgoingList").textContent="No pending requests.";if(!$("friendsList").children.length)$("friendsList").textContent="No friends yet."}
 async function loadPrivateFriends(){await loadFriends();const box=$("privateFriends");box.innerHTML="";for(const uid of Object.keys(friendsCache)){const p=(await db.ref("publicProfiles/"+uid).once("value")).val()||{};const b=document.createElement("button");b.className="secondary";b.style.width="100%";b.style.margin="4px 0";b.textContent=p.displayName||"Friend";b.onclick=()=>openPrivateChat(uid,p.displayName||"Friend");box.append(b)}if(!box.children.length)box.textContent="Accept a friend request to start chatting."}
 function closePrivateChat(){if(privateListener&&selectedFriend){const [a,b]=pairPath(currentUser.uid,selectedFriend);db.ref("privateMessages/"+a+"/"+b).off("child_added",privateListener)}if(typingRef)typingRef.remove().catch(()=>{});selectedFriend=null;privateListener=null;typingRef=null;$("privateChatArea").classList.add("hidden");$("privateChatEmpty").classList.remove("hidden")}
-async function openPrivateChat(friendUid,name){closePrivateChat();selectedFriend=friendUid;$("privateChatEmpty").classList.add("hidden");$("privateChatArea").classList.remove("hidden");$("chatFriendName").textContent=name;const [a,b]=pairPath(currentUser.uid,friendUid),base="privateMessages/"+a+"/"+b,ref=db.ref(base).limitToLast(100);privateListener=s=>{const box=$("privateMessages");box.innerHTML="";s.forEach(child=>{const m=child.val()||{},el=document.createElement("div");el.className="bubble"+(m.senderId===currentUser.uid?" mine":"");el.innerHTML="<small>"+(m.senderId===currentUser.uid?"You":esc(name))+"</small>"+esc(m.text||"");box.append(el)});box.scrollTop=box.scrollHeight};ref.on("child_added",privateListener);typingRef=db.ref("typing/"+a+"/"+b+"/"+currentUser.uid);$("privateText").oninput=()=>{if(!selectedFriend)return;typingRef.set(true);clearTimeout(typingTimer);typingTimer=setTimeout(()=>typingRef.set(false),1200)};db.ref("typing/"+a+"/"+b+"/"+friendUid).on("value",s=>{$("typingStatus").textContent=s.val()?name+" is typing...":""})}
+ 
+async function openPrivateChat(friendUid,name){
+  closePrivateChat();
+
+  selectedFriend = friendUid;
+
+  $("privateChatEmpty").classList.add("hidden");
+  $("privateChatArea").classList.remove("hidden");
+  $("chatFriendName").textContent = name;
+
+  const [a,b] = pairPath(currentUser.uid,friendUid);
+  const base = "privateMessages/"+a+"/"+b;
+
+  privateQuery = db.ref(base).limitToLast(100);
+  const box = $("privateMessages");
+  box.innerHTML = "";
+
+  privateListener = s => {
+    const m = s.val() || {};
+    const el = document.createElement("div");
+
+    el.className = "bubble" +
+      (m.senderId === currentUser.uid ? " mine" : "");
+
+    el.dataset.id = s.key;
+
+    const info = document.createElement("small");
+    info.textContent = m.senderId === currentUser.uid
+      ? "You"
+      : name;
+
+    const msg = document.createElement("div");
+    msg.textContent = m.text || "";
+
+    el.append(info,msg);
+
+    if(m.senderId === currentUser.uid){
+      const del = document.createElement("button");
+      del.textContent = "🗑 Delete";
+      del.className = "secondary";
+      del.style.display = "block";
+      del.style.marginTop = "8px";
+
+      del.onclick = async () => {
+        if(!confirm("Delete this message for everyone?")) return;
+
+        try{
+          await db.ref(base+"/"+s.key).remove();
+        }catch(e){
+          showMsg("privateChatMsg",e.message,true);
+        }
+      };
+
+      el.append(del);
+    }
+
+    box.append(el);
+    box.scrollTop = box.scrollHeight;
+  };
+
+  privateRemoveListener = s => {
+    [...box.children].forEach(el => {
+      if(el.dataset.id === s.key) el.remove();
+    });
+  };
+
+  privateQuery.on("child_added",privateListener);
+  privateQuery.on("child_removed",privateRemoveListener);
+
+  typingRef = db.ref("typing/"+a+"/"+b+"/"+currentUser.uid);
+
+  $("privateText").oninput = () => {
+    if(!selectedFriend) return;
+    typingRef.set(true);
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => typingRef.set(false),1200);
+  };
+
+  db.ref("typing/"+a+"/"+b+"/"+friendUid).on("value",s => {
+    $("typingStatus").textContent =
+      s.val() ? name+" is typing..." : "";
+  });
+       }
+ 
 $("privateForm").onsubmit=async e=>{e.preventDefault();if(!selectedFriend)return;const text=$("privateText").value.trim();if(!text)return;try{const [a,b]=pairPath(currentUser.uid,selectedFriend);await db.ref("privateMessages/"+a+"/"+b).push({senderId:currentUser.uid,text,createdAt:firebase.database.ServerValue.TIMESTAMP});$("privateText").value="";if(typingRef)typingRef.set(false)}catch(e){showMsg("privateChatMsg",e.message,true)}};
 function startPresence(){const ref=db.ref("users/"+currentUser.uid+"/presence");presenceRef=ref;ref.onDisconnect().set({state:"offline",lastSeen:firebase.database.ServerValue.TIMESTAMP});ref.set({state:"online",lastSeen:firebase.database.ServerValue.TIMESTAMP})}
 auth.onAuthStateChanged(async user=>{currentUser=user;if(!user){$("authPanel").classList.remove("hidden");$("appPanel").classList.add("hidden");if(publicListener)db.ref("publicMessages").off("child_added",publicListener);return}try{$("authPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");await loadProfile();await ensureFriendCode();startPresence();loadPublicChat();await loadFriends()}catch(e){showMsg("globalMsg",e.message,true)}});
