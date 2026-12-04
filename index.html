@@ -99,7 +99,11 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function showMsg(id,text,error=false){$(id).textContent=text;$(id).classList.toggle("error",!!error)}
 function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("authTitle").textContent=signup?"Create Account":"Welcome Back";$("authSubmit").textContent=signup?"CREATE ACCOUNT":"LOGIN";$("nameWrap").classList.toggle("hidden",!signup);$("authPassword").autocomplete=signup?"new-password":"current-password";$("loginTab").className=signup?"secondary":"";$("signupTab").className=signup?"":"secondary"}
 $("loginTab").onclick=()=>setAuthMode("login");$("signupTab").onclick=()=>setAuthMode("signup");setAuthMode("login");
-$("authForm").addEventListener("submit",async e=>{e.preventDefault();showMsg("authMsg","Please wait...");$("authSubmit").disabled=true;try{const email=$("authEmail").value.trim(),pass=$("authPassword").value;if(authMode==="signup"){const cred=await auth.createUserWithEmailAndPassword(email,pass);const name=$("authName").value.trim()||email.split("@")[0];await db.ref("users/"+cred.user.uid).update({displayName:name,email,createdAt:firebase.database.ServerValue.TIMESTAMP});await db.ref("publicProfiles/"+cred.user.uid).set({displayName:name,photoURL:"",bio:""});}else{await auth.signInWithEmailAndPassword(email,pass)}showMsg("authMsg","");}catch(e){showMsg("authMsg",e.message,true)}finally{$("authSubmit").disabled=false}});
+ db.ref("publicProfiles/"+cred.user.uid).set({
+  displayName:name,
+  photoURL:"https://raw.githubusercontent.com/waqaskhan590/index.html/93325d3b7e923999fc0f68e93779151f96ae9ef6/profile.jpg",
+  bio:""
+});
 $("forgotBtn").onclick=async()=>{const email=$("authEmail").value.trim();if(!email)return showMsg("authMsg","Enter your email first.",true);try{await auth.sendPasswordResetEmail(email);showMsg("authMsg","Password reset email sent.")}catch(e){showMsg("authMsg",e.message,true)}};
 $("logoutBtn").onclick=()=>auth.signOut();
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-page]").forEach(x=>x.className=x===b?"active":"secondary");document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==b.dataset.page));if(b.dataset.page==="friendsPage")loadFriends();if(b.dataset.page==="privatePage")loadPrivateFriends()});
