@@ -89,6 +89,8 @@ const firebaseConfig={
  messagingSenderId:"882162880960",
  appId:"1:882162880960:web:ad7a91babdab5ec31b3825"
 };
+ let privateQuery = null;
+let privateRemoveListener = null;
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.database(), storage=firebase.storage();
 const $=id=>document.getElementById(id);
