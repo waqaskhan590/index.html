@@ -177,7 +177,24 @@ $("sendRequestBtn").onclick=sendFriendRequest;
 async function acceptRequest(fromUid,accept){const status=accept?"accepted":"declined";try{const reqRef=db.ref("friendRequests/"+currentUser.uid+"/"+fromUid),snap=await reqRef.once("value");if(!snap.exists())return;await reqRef.update({status});await db.ref("outgoingRequests/"+fromUid+"/"+currentUser.uid).update({status});if(accept){await db.ref("friendships/"+currentUser.uid+"/"+fromUid).set(true);await db.ref("friendships/"+fromUid+"/"+currentUser.uid).set(true)}loadFriends()}catch(e){showMsg("requestMsg",e.message,true)}}
 async function loadFriends(){if(!currentUser)return;const [inc,out,fr]=await Promise.all([db.ref("friendRequests/"+currentUser.uid).once("value"),db.ref("outgoingRequests/"+currentUser.uid).once("value"),db.ref("friendships/"+currentUser.uid).once("value")]);$("incomingList").innerHTML="";$("outgoingList").innerHTML="";$("friendsList").innerHTML="";friendsCache={};inc.forEach(s=>{const r=s.val()||{};if(r.status!=="pending")return;const d=document.createElement("div");d.className="item";d.innerHTML="<div>"+esc(r.name||"Member")+"</div>";const row=document.createElement("div");row.className="row";const yes=document.createElement("button");yes.textContent="Accept";yes.onclick=()=>acceptRequest(s.key,true);const no=document.createElement("button");no.textContent="Decline";no.className="secondary";no.onclick=()=>acceptRequest(s.key,false);row.append(yes,no);d.append(row);$("incomingList").append(d)});out.forEach(s=>{const r=s.val()||{};if(r.status==="pending"){const d=document.createElement("div");d.className="item";d.textContent="Request sent • "+s.key.slice(0,8);$("outgoingList").append(d)}});fr.forEach(s=>{if(s.val()!==true)return;friendsCache[s.key]=true;const d=document.createElement("div");d.className="item";d.textContent="Friend • "+s.key.slice(0,8);$("friendsList").append(d)});if(!$("incomingList").children.length)$("incomingList").textContent="No pending requests.";if(!$("outgoingList").children.length)$("outgoingList").textContent="No pending requests.";if(!$("friendsList").children.length)$("friendsList").textContent="No friends yet."}
 async function loadPrivateFriends(){await loadFriends();const box=$("privateFriends");box.innerHTML="";for(const uid of Object.keys(friendsCache)){const p=(await db.ref("publicProfiles/"+uid).once("value")).val()||{};const b=document.createElement("button");b.className="secondary";b.style.width="100%";b.style.margin="4px 0";b.textContent=p.displayName||"Friend";b.onclick=()=>openPrivateChat(uid,p.displayName||"Friend");box.append(b)}if(!box.children.length)box.textContent="Accept a friend request to start chatting."}
-function closePrivateChat(){if(privateListener&&selectedFriend){const [a,b]=pairPath(currentUser.uid,selectedFriend);db.ref("privateMessages/"+a+"/"+b).off("child_added",privateListener)}if(typingRef)typingRef.remove().catch(()=>{});selectedFriend=null;privateListener=null;typingRef=null;$("privateChatArea").classList.add("hidden");$("privateChatEmpty").classList.remove("hidden")}
+
+function closePrivateChat(){
+  if(privateQuery){
+    privateQuery.off("child_added",privateListener);
+    privateQuery.off("child_removed",privateRemoveListener);
+  }
+
+  if(typingRef) typingRef.remove().catch(()=>{});
+
+  selectedFriend = null;
+  privateListener = null;
+  privateRemoveListener = null;
+  privateQuery = null;
+  typingRef = null;
+
+  $("privateChatArea").classList.add("hidden");
+  $("privateChatEmpty").classList.remove("hidden");
+ }
  
 async function openPrivateChat(friendUid,name){
   closePrivateChat();
