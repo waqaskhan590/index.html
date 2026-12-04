@@ -101,8 +101,58 @@ $('copyCodeBtn').onclick=async()=>{try{await navigator.clipboard.writeText(myCod
 function loadPublicChat(){publicRef=db.ref('publicMessages').limitToLast(80);publicRef.on('value',snap=>{publicCache=[];snap.forEach(child=>publicCache.push({...child.val(),key:child.key}));renderPublic()},e=>show('publicMsg',friendlyError(e),'error'))}
 function renderPublic(){const box=$('publicChat');box.innerHTML=publicCache.length?publicCache.map(m=>messageBubble(m,m.uid===currentUser.uid)).join(''):'<div class="empty">No messages yet. Start the conversation.</div>';box.scrollTop=box.scrollHeight}
 $('publicForm').onsubmit=async e=>{e.preventDefault();const text=$('publicInput').value.trim();if(!text)return;try{await db.ref('publicMessages').push({uid:currentUser.uid,name:myProfile.displayName||'Member',text,createdAt:now()});$('publicInput').value='';hide('publicMsg')}catch(err){show('publicMsg',friendlyError(err),'error')}};
-async function sendFriendRequest(code){code=code.trim().toUpperCase();if(code.length!==8)throw new Error('Enter a valid 8-character friend code.');if(code===myCode)throw new Error('You cannot add yourself.');const codeSnap=await db.ref('friendCodes/'+code).once('value');if(!codeSnap.exists())throw new Error('Friend code not found.');const target=codeSnap.val().uid;if(!target||target===currentUser.uid)throw new Error('Invalid friend code.');const existing=await db.ref('friendships/'+pairId(currentUser.uid,target)).once('value');if(existing.exists())throw new Error('You are already friends.');const reqRef=db.ref('friendRequests/'+target+'/'+currentUser.uid);const req=await reqRef.once('value');if(req.exists())throw new Error('Request already sent.');const outgoing=db.ref('outgoingRequests/'+currentUser.uid+'/'+target);await Promise.all([reqRef.set({from:currentUser.uid,name:myProfile.displayName||'Member',status:'pending',createdAt:now()}),outgoing.set({to:target,status:'pending',createdAt:now()})])}
 $('sendCodeBtn').onclick=async()=>{try{await sendFriendRequest($('friendCodeInput').value);$('friendCodeInput').value='';show('friendsMsg','Friend request sent.','success')}catch(e){show('friendsMsg',friendlyError(e),'error')}};
+  
+async function sendFriendRequest(code) {
+  code = code.trim().toUpperCase();
+
+  if (code.length !== 8)
+    throw new Error("Enter a valid 8-character friend code.");
+
+  if (code === myCode)
+    throw new Error("You cannot add yourself.");
+
+  const codeSnap = await db.ref("friendCodes/" + code).once("value");
+
+  if (!codeSnap.exists())
+    throw new Error("Friend code not found.");
+
+  const target = codeSnap.val().uid;
+
+  if (!target || target === currentUser.uid)
+    throw new Error("Invalid friend code.");
+
+  const reqRef = db.ref(
+    "friendRequests/" + target + "/" + currentUser.uid
+  );
+
+  const req = await reqRef.once("value");
+
+  if (req.exists())
+    throw new Error("Request already sent.");
+
+  const outgoing = db.ref(
+    "outgoingRequests/" + currentUser.uid + "/" + target
+  );
+
+  await Promise.all([
+    reqRef.set({
+      from: currentUser.uid,
+      to: target,
+      name: myProfile.displayName || "Member",
+      status: "pending",
+      createdAt: now()
+    }),
+
+    outgoing.set({
+      from: currentUser.uid,
+      to: target,
+      status: "pending",
+      createdAt: now()
+    })
+  ]);
+  }
+  
 function watchFriendRequests(){incomingRef=db.ref('friendRequests/'+currentUser.uid);incomingRef.on('value',snap=>{const list=[];snap.forEach(c=>{const v=c.val()||{};if(v.status==='pending')list.push({...v,uid:c.key})});renderIncoming(list)},e=>show('friendsMsg',friendlyError(e),'error'));outgoingRef=db.ref('outgoingRequests/'+currentUser.uid);outgoingRef.on('value',snap=>{const list=[];snap.forEach(c=>list.push({...c.val(),uid:c.key}));$('outgoingList').innerHTML=list.length?list.map(r=>`<div class="item"><div class="grow"><strong>${clean(r.name||'Member')}</strong><p>Request pending</p></div></div>`).join(''):'<div class="empty">No outgoing requests.</div>'})}
 function renderIncoming(list){$('incomingList').innerHTML=list.length?list.map(r=>`<div class="item"><div class="grow"><strong>${clean(r.name||'Member')}</strong><p>Wants to connect with you</p></div><button type="button" onclick="acceptRequest('${clean(r.uid)}')">Accept</button><button class="danger" type="button" onclick="declineRequest('${clean(r.uid)}')">Decline</button></div>`).join(''):'<div class="empty">No incoming requests.</div>'}
 window.acceptRequest=async uid=>{try{const reqRef=db.ref('friendRequests/'+currentUser.uid+'/'+uid);const snap=await reqRef.once('value');if(!snap.exists())return;const data={members:{[currentUser.uid]:true,[uid]:true},createdAt:now()};await Promise.all([db.ref('friendships/'+pairId(currentUser.uid,uid)).set(data),reqRef.remove(),db.ref('outgoingRequests/'+uid+'/'+currentUser.uid).remove()]);show('friendsMsg','Friend request accepted.','success')}catch(e){show('friendsMsg',friendlyError(e),'error')}};
